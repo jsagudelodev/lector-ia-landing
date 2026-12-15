@@ -9,21 +9,20 @@ export const SITIO = {
    * Dirección pública de esta landing, sin barra final. La usan las etiquetas para redes, que exigen
    * URL absolutas. PENDIENTE: el dominio propio; también va en public/robots.txt y public/sitemap.xml.
    */
-  urlSitio: 'https://lector-ia-landing.pages.dev',
+  urlSitio: 'https://lector-api.ingeniolabs.app',
   /** Correo que recibe las solicitudes de prueba. PENDIENTE: el del dominio propio. */
   correoContacto: 'hola@tu-dominio.com',
-  /** Panel web del cliente. PENDIENTE: su URL pública. */
-  urlPanel: '#',
+  /** Panel web del cliente. */
+  urlPanel: 'https://lector-ia-panel.ingeniolabs.app',
   /**
-   * API pública: la llaman las herramientas gratis y aparece en los ejemplos de código. Es la de Cloud
-   * Run, que ya figura en la documentación pública. PENDIENTE: la URL con dominio propio. En desarrollo
+   * API pública: la llaman las herramientas gratis y aparece en los ejemplos de código. En desarrollo
    * (`npm start`) las herramientas usan `urlApiLocal`.
    */
   urlApi: 'https://lectoria-130090995386.us-central1.run.app',
   /** El backend corriendo en tu máquina (`uvicorn`, puerto 8000), para probar las herramientas en local. */
   urlApiLocal: 'http://127.0.0.1:8000',
-  /** Documentación de la API (/redoc). PENDIENTE: su URL pública. */
-  urlDocumentacion: '#',
+  /** Documentación de la API (/redoc). */
+  urlDocumentacion: 'https://lector-ia-panel.ingeniolabs.app/redoc',
 } as const;
 
 /** `mailto:` con el asunto y el cuerpo ya escritos, para que pedir la prueba sea un solo clic. */

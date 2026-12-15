@@ -1,0 +1,70 @@
+<main>
+  <article class="legal">
+    <div class="contenedor legal__contenido">
+      <p class="legal__etiqueta">Documento legal · Ley 1581 de 2012</p>
+      <h1 class="legal__titulo">Política de privacidad</h1>
+      <p class="legal__actualizacion">Última actualización: diciembre de 2026 · Responsable: {{ sitio.empresa }}</p>
+
+      <div class="legal__cuerpo">
+        <section>
+          <h2>1. Responsable del tratamiento</h2>
+          <p>
+            El tratamiento de los datos asociados a {{ sitio.producto }} es responsabilidad de
+            <strong>{{ sitio.empresa }}</strong>. Para consultas, reclamos o ejercicio de tus derechos puedes
+            escribir a <a [href]="'mailto:' + sitio.correoContacto">{{ sitio.correoContacto }}</a>.
+          </p>
+        </section>
+
+        <section>
+          <h2>2. Qué ocurre con tus documentos</h2>
+          <ul>
+            <li>
+              <strong>Extracción en línea (API y panel):</strong> los archivos PDF e imágenes se procesan en
+              memoria para devolver la extracción solicitada y <strong>no se almacenan</strong> en nuestros
+              servidores al terminar la petición.
+            </li>
+            <li>
+              <strong>Trabajos en segundo plano (<code>/pdf/jobs</code>):</strong> el archivo
+              original se elimina automáticamente apenas finaliza el procesamiento (con éxito o error), y el
+              resultado JSON se elimina automáticamente a las 24 horas.
+            </li>
+            <li>
+              <strong>Herramientas gratuitas de XML DIAN y NIT:</strong> las herramientas de XML DIAN a Excel y
+              revisión de factura electrónica no almacenan archivos ni resultados; el cálculo del dígito de
+              verificación del NIT se ejecuta íntegramente en tu navegador sin enviar datos por la red.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>3. Proveedor de inteligencia artificial</h2>
+          <p>
+            Para la lectura de documentos PDF e imágenes en cuentas con acceso de IA, el contenido del
+            documento se envía al proveedor de modelos configurado (como Google Gemini en capa de pago) con
+            el único fin de extraer los datos estructurados solicitados. Los XML de factura electrónica DIAN
+            se leen de forma determinística sin intervención de IA.
+          </p>
+        </section>
+
+        <section>
+          <h2>4. Historial y plazos de retención</h2>
+          <p>
+            Para facturación, soporte y control de cuota, conservamos el registro técnico de solicitudes
+            (fecha, número de páginas, tokens y estado). Los nombres de archivo y mensajes de error del
+            historial de consumo se anonimizan automáticamente al cumplirse 12 meses.
+          </p>
+        </section>
+
+        <section>
+          <h2>5. Derechos del titular (Ley 1581 de 2012)</h2>
+          <p>
+            Como titular de los datos personales tienes derecho a conocer, actualizar, rectificar y solicitar
+            la supresión de tus datos, así como a revocar la autorización otorgada, escribiendo a
+            <a [href]="'mailto:' + sitio.correoContacto">{{ sitio.correoContacto }}</a>.
+          </p>
+        </section>
+      </div>
+    </div>
+  </article>
+  <app-cierre />
+</main>

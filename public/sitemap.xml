@@ -1,19 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- PENDIENTE: cambiar la dirección cuando haya dominio propio (ver src/app/configuracion/sitio.ts). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://lector-ia-landing.pages.dev/</loc>
+    <loc>https://lector-api.ingeniolabs.app/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://lector-ia-landing.pages.dev/xml-dian-a-excel</loc>
+    <loc>https://lector-api.ingeniolabs.app/xml-dian-a-excel</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://lector-ia-landing.pages.dev/revisar-factura-electronica</loc>
+    <loc>https://lector-api.ingeniolabs.app/revisar-factura-electronica</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://lector-api.ingeniolabs.app/digito-de-verificacion-nit</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://lector-api.ingeniolabs.app/privacidad</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://lector-api.ingeniolabs.app/terminos</loc>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>

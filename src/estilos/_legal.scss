@@ -1,0 +1,59 @@
+.legal {
+  position: relative;
+  padding-block: var(--espacio-8);
+
+  &__contenido {
+    max-width: 46rem;
+  }
+
+  &__etiqueta {
+    display: inline-block;
+    padding: var(--espacio-1) var(--espacio-4);
+    border: 1px solid var(--color-borde-fuerte);
+    border-radius: var(--radio-total);
+    background: var(--color-superficie);
+    color: var(--color-texto-suave);
+    font-size: var(--texto-xs);
+  }
+
+  &__titulo {
+    margin-top: var(--espacio-4);
+    font-size: var(--texto-2xl);
+    letter-spacing: -0.03em;
+  }
+
+  &__actualizacion {
+    margin-top: var(--espacio-2);
+    color: var(--color-texto-tenue);
+    font-size: var(--texto-sm);
+  }
+
+  &__cuerpo {
+    display: grid;
+    gap: var(--espacio-6);
+    margin-top: var(--espacio-7);
+    line-height: 1.7;
+    color: var(--color-texto-suave);
+
+    section {
+      display: grid;
+      gap: var(--espacio-2);
+    }
+
+    h2 {
+      font-size: var(--texto-lg);
+      color: var(--color-texto);
+    }
+
+    p,
+    ul {
+      margin: 0;
+    }
+
+    ul {
+      display: grid;
+      gap: var(--espacio-2);
+      padding-left: var(--espacio-5);
+    }
+  }
+}

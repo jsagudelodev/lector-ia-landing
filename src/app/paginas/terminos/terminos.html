@@ -1,0 +1,61 @@
+<main>
+  <article class="legal">
+    <div class="contenedor legal__contenido">
+      <p class="legal__etiqueta">Condiciones de uso</p>
+      <h1 class="legal__titulo">Términos del servicio</h1>
+      <p class="legal__actualizacion">Última actualización: diciembre de 2026 · {{ sitio.empresa }}</p>
+
+      <div class="legal__cuerpo">
+        <section>
+          <h2>1. Alcance del servicio</h2>
+          <p>
+            {{ sitio.producto }} ofrece herramientas web y una API para extraer datos estructurados de
+            documentos PDF, imágenes y archivos XML de facturación electrónica DIAN, además de utilidades
+            gratuitas en línea.
+          </p>
+        </section>
+
+        <section>
+          <h2>2. Planes y conteo de páginas</h2>
+          <p>
+            Cada cuenta dispone de una cuota mensual de páginas según el plan asignado (Gratis, Personal o
+            Negocio). Únicamente las extracciones completadas con éxito descuentan páginas de la cuota; las
+            solicitudes fallidas o rechazadas por validación no consumen páginas. Los archivos XML de factura
+            electrónica DIAN se procesan sin costo de páginas de IA cuando aplica la ruta correspondiente.
+          </p>
+        </section>
+
+        <section>
+          <h2>3. Validación de resultados</h2>
+          <p>
+            La extracción automatizada mediante inteligencia artificial es una herramienta de asistencia. El
+            usuario es responsable de revisar y validar los datos extraídos antes de incorporarlos en procesos
+            contables, tributarios, aduaneros o financieros críticos. Las herramientas gratuitas de revisión
+            de XML verifican coherencia interna del documento y no consultan ni certifican estado ante la DIAN.
+          </p>
+        </section>
+
+        <section>
+          <h2>4. Uso aceptable</h2>
+          <p>
+            No está permitido utilizar el servicio para procesar contenido ilícito, vulnerar derechos de
+            terceros, eludir límites técnicos o automatizar de forma abusiva las herramientas gratuitas sin
+            autorización. Nos reservamos el derecho de suspender accesos ante abuso o riesgo operativo.
+          </p>
+        </section>
+
+        <section>
+          <h2>5. Disponibilidad, soporte y cancelación</h2>
+          <p>
+            Trabajamos para mantener el servicio disponible de forma continua y puedes solicitar soporte o la
+            cancelación de tu cuenta en cualquier momento escribiendo a
+            <a [href]="'mailto:' + sitio.correoContacto">{{ sitio.correoContacto }}</a>. Al cancelar, tus
+            credenciales de API se revocan y puedes solicitar la eliminación de tu cuenta conforme a nuestra
+            <a href="/privacidad">Política de privacidad</a>.
+          </p>
+        </section>
+      </div>
+    </div>
+  </article>
+  <app-cierre />
+</main>

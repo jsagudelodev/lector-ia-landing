@@ -1,5 +1,5 @@
-# PENDIENTE: cambiar la dirección del sitemap cuando haya dominio propio (ver src/app/configuracion/sitio.ts).
+# Sitemap público de la landing.
 User-agent: *
 Allow: /
 
-Sitemap: https://lector-ia-landing.pages.dev/sitemap.xml
+Sitemap: https://lector-api.ingeniolabs.app/sitemap.xml
