@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { SIN_CONEXION, descargarArchivo, mensajeDeError, urlHerramienta } from '../../compartido/api-herramientas';
 import { Metadatos } from '../../compartido/metadatos';
-import { enlacePrueba } from '../../configuracion/sitio';
+import { MENSAJE_CUENTA_FREE, enlaceWhatsapp } from '../../configuracion/sitio';
 import { Cierre } from '../../secciones/cierre/cierre';
 
 /** Lo que dice la API además del Excel: cuántas se leyeron y cuántos archivos no. */
@@ -29,7 +29,7 @@ const EXTENSIONES = ['.xml', '.zip'];
 export class XmlDianExcel {
   private readonly metadatos = inject(Metadatos);
 
-  protected readonly enlacePrueba = enlacePrueba();
+  protected readonly enlaceCuentaFree = enlaceWhatsapp(MENSAJE_CUENTA_FREE);
   protected readonly maxArchivos = MAX_ARCHIVOS;
   protected readonly archivos = signal<readonly File[]>([]);
   protected readonly arrastrando = signal(false);

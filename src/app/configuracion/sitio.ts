@@ -27,16 +27,11 @@ export const SITIO = {
   urlDocumentacion: 'https://lector-ia-panel.ingeniolabs.app/redoc',
 } as const;
 
+/** Lo que se escribe al pedir la cuenta del plan Free: el mismo mensaje en todos los botones, para saber de dónde viene. */
+export const MENSAJE_CUENTA_FREE = 'Hola, quiero crear mi cuenta gratis de Lector PDF IA.';
+
 /** Chat de WhatsApp con el primer mensaje ya escrito: quien escribe solo tiene que enviarlo. */
 export function enlaceWhatsapp(mensaje = `Hola, quiero probar ${SITIO.producto} con mis documentos.`): string {
   return `https://wa.me/${SITIO.whatsapp}?text=${encodeURIComponent(mensaje)}`;
 }
 
-/** `mailto:` con el asunto y el cuerpo ya escritos, para que pedir la prueba sea un solo clic. */
-export function enlacePrueba(): string {
-  const asunto = encodeURIComponent(`Quiero probar ${SITIO.producto}`);
-  const cuerpo = encodeURIComponent(
-    'Hola,\n\nMe gustaría probar el servicio.\n\nEmpresa:\nQué documentos quiero leer:\nCuántos al mes, aproximadamente:\n',
-  );
-  return `mailto:${SITIO.correoContacto}?subject=${asunto}&body=${cuerpo}`;
-}

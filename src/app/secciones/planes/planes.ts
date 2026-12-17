@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Revelar } from '../../compartido/revelar';
-import { enlaceWhatsapp } from '../../configuracion/sitio';
+import { MENSAJE_CUENTA_FREE, enlaceWhatsapp } from '../../configuracion/sitio';
 
 interface IPlan {
   readonly nombre: string;
@@ -41,7 +41,7 @@ export class Planes {
   protected readonly planes: readonly IPlan[] = [
     {
       nombre: 'Free',
-      mensaje: 'Hola, quiero crear mi cuenta gratis de Lector PDF IA.',
+      mensaje: MENSAJE_CUENTA_FREE,
       precio: 'Gratis',
       nota: '20 páginas al mes, para siempre',
       descripcion: 'Para probar con tus propios documentos, sin fecha de vencimiento.',

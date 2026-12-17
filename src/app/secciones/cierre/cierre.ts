@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { IconoWhatsapp } from '../../compartido/icono-whatsapp';
 import { Revelar } from '../../compartido/revelar';
-import { SITIO, enlacePrueba, enlaceWhatsapp } from '../../configuracion/sitio';
+import { MENSAJE_CUENTA_FREE, SITIO, enlaceWhatsapp } from '../../configuracion/sitio';
 
 /** El llamado final a pedir la prueba y el pie de página. */
 @Component({
@@ -13,7 +13,7 @@ import { SITIO, enlacePrueba, enlaceWhatsapp } from '../../configuracion/sitio';
 })
 export class Cierre {
   protected readonly sitio = SITIO;
-  protected readonly enlacePrueba = enlacePrueba();
+  protected readonly enlaceCuentaFree = enlaceWhatsapp(MENSAJE_CUENTA_FREE);
   protected readonly enlaceWhatsapp = enlaceWhatsapp();
   protected readonly anio = new Date().getFullYear();
 }
