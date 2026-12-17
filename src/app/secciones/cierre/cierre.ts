@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { IconoWhatsapp } from '../../compartido/icono-whatsapp';
 import { Revelar } from '../../compartido/revelar';
 import { SITIO, enlacePrueba, enlaceWhatsapp } from '../../configuracion/sitio';
 
 /** El llamado final a pedir la prueba y el pie de página. */
 @Component({
   selector: 'app-cierre',
-  imports: [Revelar],
+  imports: [Revelar, IconoWhatsapp],
   templateUrl: './cierre.html',
   styleUrl: './cierre.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
