@@ -14,8 +14,8 @@ interface IPlan {
 }
 
 /**
- * Planes comerciales alineados con la tabla `plans` del backend (`free`, `starter`, `pro`):
- * `Free` (20 pág./mes, USD 0), `Starter` (500 pág./mes, USD 19) y `Pro` (2.000 pág./mes, USD 49).
+ * Planes comerciales alineados con la tabla `plans` del backend (`free`, `starter`, `pro`), en pesos colombianos:
+ * `Free` (20 pág./mes, gratis), `Starter` (400 pág./mes, COP 30.000) y `Pro` (2.000 pág./mes, COP 100.000).
  *
  * `lector-ia-backend/backend/tests/test_planes_publicados.py` valida que las cuotas por defecto y el
  * catálogo `DEFAULT_PLANS` coincidan con lo publicado aquí.
@@ -35,7 +35,7 @@ export class Planes {
   protected readonly planes: readonly IPlan[] = [
     {
       nombre: 'Free',
-      precio: '$0 USD',
+      precio: 'Gratis',
       nota: '20 páginas al mes, para siempre',
       descripcion: 'Para probar con tus propios documentos, sin fecha de vencimiento.',
       incluye: [
@@ -49,8 +49,8 @@ export class Planes {
     },
     {
       nombre: 'Starter',
-      precio: '$19 USD / mes',
-      nota: '500 páginas al mes',
+      precio: '$30.000 COP / mes',
+      nota: '400 páginas al mes',
       descripcion: 'Para quienes procesan lotes cada semana y quieren el Excel listo para su ERP.',
       incluye: [
         'Carga por lotes (hasta 50 documentos)',
@@ -63,7 +63,7 @@ export class Planes {
     },
     {
       nombre: 'Pro',
-      precio: '$49 USD / mes',
+      precio: '$100.000 COP / mes',
       nota: '2.000 páginas al mes',
       descripcion: 'Para empresas que conectan la API REST, webhooks y entornos de prueba.',
       incluye: [
