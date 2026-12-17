@@ -9,6 +9,9 @@
       </p>
       <div class="llamado__acciones">
         <a class="boton boton--primario boton--grande" [href]="enlacePrueba">Pedir una prueba gratis</a>
+        <a class="boton boton--secundario boton--grande" [href]="enlaceWhatsapp" target="_blank" rel="noopener">
+          Escribir por WhatsApp
+        </a>
         <a class="boton boton--secundario boton--grande" [href]="sitio.urlPanel">Ya tengo cuenta</a>
       </div>
     </div>
@@ -31,6 +34,7 @@
       <a href="/#preguntas">Preguntas</a>
       <a href="/privacidad">Privacidad</a>
       <a href="/terminos">Términos</a>
+      <a [href]="enlaceWhatsapp" target="_blank" rel="noopener">WhatsApp</a>
       <a [href]="'mailto:' + sitio.correoContacto">Contacto</a>
     </nav>
     <p class="pie__derechos">© {{ anio }} {{ sitio.empresa }}</p>

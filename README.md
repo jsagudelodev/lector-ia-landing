@@ -39,7 +39,7 @@ En `src/app/configuracion/sitio.ts`:
 
 - **`urlSitio`**: hoy es `https://lector-ia-landing.pages.dev`. La usan la imagen para redes y la URL
   canónica, y **también está escrita en `public/robots.txt` y `public/sitemap.xml`**: cambiarla en los tres.
-- **`correoContacto`**: hoy es `hola@tu-dominio.com`. Es a donde llegan las solicitudes de prueba.
+- **`correoContacto`**: hoy es `jsagudelodev@gmail.com` (provisional hasta tener un correo del dominio propio). Es a donde llegan las solicitudes de prueba.
 - **`urlPanel`** y **`urlDocumentacion`**: hoy son `#`.
 - **`urlApi`**: la que aparece en los ejemplos de código.
 

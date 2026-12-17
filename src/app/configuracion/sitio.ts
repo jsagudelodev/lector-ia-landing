@@ -11,7 +11,9 @@ export const SITIO = {
    */
   urlSitio: 'https://lector-api.ingeniolabs.app',
   /** Correo que recibe las solicitudes de prueba. PENDIENTE: el del dominio propio. */
-  correoContacto: 'hola@tu-dominio.com',
+  correoContacto: 'jsagudelodev@gmail.com',
+  /** WhatsApp de ventas, con indicativo de país y sin signos: es el formato de `wa.me`. */
+  whatsapp: '573017657712',
   /** Panel web del cliente. */
   urlPanel: 'https://lector-ia-panel.ingeniolabs.app',
   /**
@@ -24,6 +26,12 @@ export const SITIO = {
   /** Documentación de la API (/redoc). */
   urlDocumentacion: 'https://lector-ia-panel.ingeniolabs.app/redoc',
 } as const;
+
+/** Chat de WhatsApp con el primer mensaje ya escrito: quien escribe solo tiene que enviarlo. */
+export function enlaceWhatsapp(): string {
+  const mensaje = encodeURIComponent(`Hola, quiero probar ${SITIO.producto} con mis documentos.`);
+  return `https://wa.me/${SITIO.whatsapp}?text=${mensaje}`;
+}
 
 /** `mailto:` con el asunto y el cuerpo ya escritos, para que pedir la prueba sea un solo clic. */
 export function enlacePrueba(): string {
