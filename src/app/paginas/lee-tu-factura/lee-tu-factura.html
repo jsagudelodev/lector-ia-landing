@@ -1,0 +1,149 @@
+<main>
+  <section class="herramienta">
+    <div class="herramienta__fondo" aria-hidden="true"></div>
+    <div class="contenedor herramienta__contenido">
+      <p class="herramienta__etiqueta">Prueba gratis · sin registrarte</p>
+      <h1 class="herramienta__titulo">Sube una factura y mira cómo la <span class="texto-degradado">leemos</span></h1>
+      <p class="herramienta__descripcion">
+        PDF o foto: te devolvemos cada dato con la página de donde salió y lo que no cuadra. Es el mismo lector
+        que usan nuestros clientes, probado con tu propio documento.
+      </p>
+
+      @if (!resultado() && !leyendo()) {
+        <div
+          class="zona"
+          [class.zona--encima]="arrastrando()"
+          (dragover)="alArrastrar($event, true)"
+          (dragleave)="alArrastrar($event, false)"
+          (drop)="alSoltar($event)"
+        >
+          <input
+            id="factura"
+            class="zona__entrada"
+            type="file"
+            accept=".pdf,.jpg,.jpeg,.png,.webp,.xml,.zip,application/pdf,image/*"
+            (change)="alElegir($event)"
+          />
+          <label for="factura" class="zona__etiqueta">
+            <span class="zona__icono" aria-hidden="true">⬆</span>
+            <strong>Suelta aquí tu factura</strong>
+            <span class="zona__ayuda">o haz clic para elegirla · PDF o foto, hasta 3 páginas</span>
+          </label>
+        </div>
+      }
+
+      @if (leyendo()) {
+        <div class="leyendo" role="status" aria-live="polite">
+          <span class="leyendo__giro" aria-hidden="true"></span>
+          <div>
+            <p class="leyendo__titulo">Leyendo tu factura…</p>
+            <p class="leyendo__texto">Toma unos segundos: la IA lee el documento y busca cada dato en la página.</p>
+          </div>
+        </div>
+      }
+
+      @if (sinCupo()) {
+        <div class="limite" role="alert">
+          <p>{{ error() }}</p>
+          <a class="boton boton--primario" [href]="enlaceVolumen" target="_blank" rel="noopener">Escribirnos por WhatsApp</a>
+        </div>
+      } @else if (error(); as mensaje) {
+        <p class="aviso aviso--error" role="alert">{{ mensaje }}</p>
+      }
+
+      <ul class="herramienta__garantias">
+        <li>Sin cuenta ni tarjeta</li>
+        <li>No guardamos tu documento</li>
+        <li>Con la página de cada dato</li>
+      </ul>
+      <p class="privacidad">
+        Para leerla, la factura se envía a un modelo de IA y no la guardamos al terminar. Si tu documento es
+        sensible, prueba antes con un ejemplo.
+      </p>
+    </div>
+  </section>
+
+  @if (resultado(); as r) {
+    <section class="contenedor resultado" aria-live="polite">
+      @let revisar = (r.review?.recommended ?? false) || r.warnings.length > 0;
+      <div class="veredicto" [class.veredicto--bien]="!revisar" [class.veredicto--revisar]="revisar">
+        <span class="veredicto__icono" aria-hidden="true">{{ revisar ? '!' : '✓' }}</span>
+        <div>
+          <h2 class="veredicto__titulo">
+            {{ revisar ? 'La leímos, y hay cosas que conviene mirar' : 'La leímos y todo cuadra' }}
+          </h2>
+          @if (r.warnings.length || r.review?.reasons?.length) {
+            <ul class="veredicto__avisos">
+              @for (aviso of r.warnings; track $index) {
+                <li>{{ aviso.message }}</li>
+              }
+              @for (motivo of r.review?.reasons ?? []; track motivo) {
+                <li>{{ motivo }}</li>
+              }
+            </ul>
+          }
+          @if (r.text_layer === false) {
+            <p class="veredicto__avisos">
+              Es una foto o un escaneo: la leímos igual, pero sin texto del documento no podemos comprobar de dónde
+              salió cada dato.
+            </p>
+          }
+        </div>
+      </div>
+
+      <p class="resumen">
+        <span>{{ campos().length }} datos leídos</span>
+        @if (r.pages) {
+          <span>{{ r.pages }} {{ r.pages === 1 ? 'página' : 'páginas' }}</span>
+        }
+        @if (r.evidence && r.text_layer !== false) {
+          <span>{{ comprobados() }} de {{ campos().length }} comprobados en el documento</span>
+        }
+      </p>
+
+      <div class="acciones">
+        <button type="button" class="boton boton--secundario" (click)="otra()">Leer otra factura</button>
+        <a class="boton boton--primario" [href]="enlaceCuenta" target="_blank" rel="noopener">Quiero esto con mis facturas</a>
+      </div>
+
+      <ul class="campos">
+        @for (grupo of grupos(); track grupo.titulo) {
+          <li class="campos__grupo">{{ grupo.titulo }}</li>
+          @for (campo of grupo.campos; track campo.ruta) {
+            <li class="campo">
+              <span class="campo__nombre">{{ campo.nombre }}</span>
+              <span class="campo__valor">{{ campo.valor }}</span>
+              @if (campo.evidencia; as e) {
+                <span class="campo__evidencia">
+                  @if (e.verified) {
+                    <span class="campo__sello campo__sello--si">✓ Encontrado{{ e.page ? ' en la página ' + e.page : '' }}</span>
+                  } @else if (r.text_layer !== false) {
+                    <span class="campo__sello campo__sello--no">Revísalo: no lo encontramos en el documento</span>
+                  }
+                  @if (e.text) {
+                    <span class="campo__cita">«{{ e.text }}»</span>
+                  }
+                </span>
+              }
+            </li>
+          }
+        }
+      </ul>
+    </section>
+  }
+
+  <section class="seccion">
+    <div class="contenedor puente">
+      <div>
+        <h2 class="puente__titulo">¿Cientos de facturas al mes?</h2>
+        <p class="puente__texto">
+          Con una cuenta las lees por lotes o por API, con tu propia plantilla, y recibes el Excel listo para
+          tu software contable. La primera prueba es gratis.
+        </p>
+      </div>
+      <a class="boton boton--primario boton--grande" [href]="enlaceCuenta" target="_blank" rel="noopener">Crear mi cuenta gratis</a>
+    </div>
+  </section>
+</main>
+
+<app-cierre />

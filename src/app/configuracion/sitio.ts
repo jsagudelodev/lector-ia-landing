@@ -20,7 +20,7 @@ export const SITIO = {
    * API pública: la llaman las herramientas gratis y aparece en los ejemplos de código. En desarrollo
    * (`npm start`) las herramientas usan `urlApiLocal`.
    */
-  urlApi: 'https://lectoria-130090995386.us-central1.run.app',
+  urlApi: 'https://lector-ia-api.ingeniolabs.app',
   /** El backend corriendo en tu máquina (`uvicorn`, puerto 8000), para probar las herramientas en local. */
   urlApiLocal: 'http://127.0.0.1:8000',
   /** Documentación de la API (/redoc). */

@@ -10,7 +10,7 @@ interface IHerramienta {
 }
 
 /**
- * «Pruébalo ahora»: las tres herramientas gratis, a la vista en el inicio. Funcionan sin cuenta, y es la
+ * «Pruébalo ahora»: las herramientas gratis, a la vista en el inicio. Funcionan sin cuenta, y es la
  * forma más rápida de que alguien vea el producto trabajando antes de escribirnos. Cada una también tiene su
  * página propia (es lo que la hace aparecer en las búsquedas), de ahí que sean enlaces y no un formulario aquí.
  */
@@ -25,6 +25,12 @@ export class Herramientas {
   protected readonly enlacePrueba = enlacePrueba();
 
   protected readonly herramientas: readonly IHerramienta[] = [
+    {
+      ruta: '/lee-tu-factura-gratis',
+      titulo: 'Lee tu factura con IA',
+      texto: 'Sube un PDF o una foto y mira cada dato con la página de donde salió. Es el producto, con tu propio documento.',
+      accion: 'Leer mi factura',
+    },
     {
       ruta: '/xml-dian-a-excel',
       titulo: 'XML de la DIAN a Excel',
