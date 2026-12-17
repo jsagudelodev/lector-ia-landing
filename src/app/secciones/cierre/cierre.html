@@ -19,24 +19,48 @@
 </section>
 
 <footer class="pie">
-  <div class="contenedor pie__contenido">
-    <div class="pie__marca">
-      <img src="favicon.svg" alt="" width="24" height="24" />
-      <span>{{ sitio.producto }}</span>
+  <div class="contenedor">
+    <div class="pie__cuadricula">
+      <div class="pie__presentacion">
+        <div class="pie__marca">
+          <img src="favicon.svg" alt="" width="28" height="28" />
+          <span>{{ sitio.producto }}</span>
+        </div>
+        <p class="pie__lema">Tus documentos, convertidos en datos que puedes verificar.</p>
+      </div>
+
+      <nav class="pie__grupo" aria-labelledby="pie-producto">
+        <p class="pie__titulo" id="pie-producto">Producto</p>
+        <ul>
+          <li><a href="/#producto">Qué hace</a></li>
+          <li><a href="/#como-funciona">Cómo funciona</a></li>
+          <li><a href="/#plantillas">Plantillas</a></li>
+          <li><a href="/#desarrolladores">Para desarrolladores</a></li>
+          <li><a href="/#planes">Planes</a></li>
+          <li><a href="/#preguntas">Preguntas</a></li>
+        </ul>
+      </nav>
+
+      <nav class="pie__grupo" aria-labelledby="pie-herramientas">
+        <p class="pie__titulo" id="pie-herramientas">Herramientas gratis</p>
+        <ul>
+          <li><a href="/xml-dian-a-excel">XML de la DIAN a Excel</a></li>
+          <li><a href="/revisar-factura-electronica">Revisa tu factura</a></li>
+          <li><a href="/digito-de-verificacion-nit">Dígito del NIT</a></li>
+        </ul>
+      </nav>
+
+      <nav class="pie__grupo" aria-labelledby="pie-contacto">
+        <p class="pie__titulo" id="pie-contacto">Contacto</p>
+        <ul>
+          <li><a [href]="enlaceWhatsapp" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a [href]="'mailto:' + sitio.correoContacto">Correo</a></li>
+          <li><a href="/privacidad">Privacidad</a></li>
+          <li><a href="/terminos">Términos</a></li>
+        </ul>
+      </nav>
     </div>
-    <nav class="pie__enlaces" aria-label="Pie de página">
-      <a href="/#producto">Producto</a>
-      <a href="/#plantillas">Plantillas</a>
-      <a href="/#desarrolladores">Desarrolladores</a>
-      <a href="/revisar-factura-electronica">Revisa tu factura</a>
-      <a href="/xml-dian-a-excel">XML a Excel gratis</a>
-      <a href="/digito-de-verificacion-nit">Dígito del NIT</a>
-      <a href="/#preguntas">Preguntas</a>
-      <a href="/privacidad">Privacidad</a>
-      <a href="/terminos">Términos</a>
-      <a [href]="enlaceWhatsapp" target="_blank" rel="noopener">WhatsApp</a>
-      <a [href]="'mailto:' + sitio.correoContacto">Contacto</a>
-    </nav>
-    <p class="pie__derechos">© {{ anio }} {{ sitio.empresa }}</p>
+
+    <p class="pie__derechos">© {{ anio }} {{ sitio.empresa }}. Todos los derechos reservados.</p>
   </div>
 </footer>

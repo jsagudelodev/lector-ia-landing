@@ -17,9 +17,8 @@ export class Encabezado {
     { texto: 'Producto', href: '/#producto' },
     { texto: 'Cómo funciona', href: '/#como-funciona' },
     { texto: 'Plantillas', href: '/#plantillas' },
+    { texto: 'Herramientas gratis', href: '/#herramientas' },
     { texto: 'Planes', href: '/#planes' },
-    { texto: 'Revisa tu factura', href: '/revisar-factura-electronica' },
-    { texto: 'XML a Excel', href: '/xml-dian-a-excel' },
   ] as const;
 
   protected alternarMenu(): void {
