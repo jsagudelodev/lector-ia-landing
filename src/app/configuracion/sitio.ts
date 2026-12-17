@@ -28,9 +28,8 @@ export const SITIO = {
 } as const;
 
 /** Chat de WhatsApp con el primer mensaje ya escrito: quien escribe solo tiene que enviarlo. */
-export function enlaceWhatsapp(): string {
-  const mensaje = encodeURIComponent(`Hola, quiero probar ${SITIO.producto} con mis documentos.`);
-  return `https://wa.me/${SITIO.whatsapp}?text=${mensaje}`;
+export function enlaceWhatsapp(mensaje = `Hola, quiero probar ${SITIO.producto} con mis documentos.`): string {
+  return `https://wa.me/${SITIO.whatsapp}?text=${encodeURIComponent(mensaje)}`;
 }
 
 /** `mailto:` con el asunto y el cuerpo ya escritos, para que pedir la prueba sea un solo clic. */

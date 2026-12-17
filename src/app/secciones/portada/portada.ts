@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { enlacePrueba } from '../../configuracion/sitio';
+import { enlaceWhatsapp } from '../../configuracion/sitio';
 
 interface ICampoDemo {
   readonly clave: string;
@@ -13,7 +13,7 @@ interface ICampoDemo {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Portada {
-  protected readonly enlacePrueba = enlacePrueba();
+  protected readonly enlaceWhatsapp = enlaceWhatsapp();
 
   /** Datos ficticios: la animación muestra la forma de la respuesta, no un cliente real. */
   protected readonly campos: readonly ICampoDemo[] = [

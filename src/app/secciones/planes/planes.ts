@@ -1,9 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Revelar } from '../../compartido/revelar';
-import { enlacePrueba } from '../../configuracion/sitio';
+import { enlaceWhatsapp } from '../../configuracion/sitio';
 
 interface IPlan {
   readonly nombre: string;
+  /** Primer mensaje del chat de WhatsApp: así sabemos qué plan quiere quien escribe. */
+  readonly mensaje: string;
   readonly precio: string;
   /** Lo que va debajo del precio: el equivalente en pesos y el costo de la página de más. */
   readonly nota?: string;
@@ -28,13 +30,18 @@ interface IPlan {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Planes {
-  protected readonly enlacePrueba = enlacePrueba();
+  protected readonly enlaceVolumen = enlaceWhatsapp('Hola, tengo un volumen alto de documentos y quiero armar un plan a mi medida.');
+
+  protected enlaceDe(plan: IPlan): string {
+    return enlaceWhatsapp(plan.mensaje);
+  }
 
   // Sin «página de más»: el servicio no cobra excedente todavía (BL-35). Al acabarse la cuota, espera al
   // mes siguiente o a un cambio de plan.
   protected readonly planes: readonly IPlan[] = [
     {
       nombre: 'Free',
+      mensaje: 'Hola, quiero crear mi cuenta gratis de Lector PDF IA.',
       precio: 'Gratis',
       nota: '20 páginas al mes, para siempre',
       descripcion: 'Para probar con tus propios documentos, sin fecha de vencimiento.',
@@ -49,6 +56,7 @@ export class Planes {
     },
     {
       nombre: 'Starter',
+      mensaje: 'Hola, quiero empezar con el plan Starter de Lector PDF IA.',
       precio: '$30.000 COP / mes',
       nota: '400 páginas al mes',
       descripcion: 'Para quien procesa facturas cada semana: lotes, Excel listo para tu ERP y la API.',
@@ -63,6 +71,7 @@ export class Planes {
     },
     {
       nombre: 'Pro',
+      mensaje: 'Hola, quiero empezar con el plan Pro de Lector PDF IA.',
       precio: '$100.000 COP / mes',
       nota: '2.000 páginas al mes',
       descripcion: 'Para empresas con mucho volumen, webhooks y entornos de prueba.',

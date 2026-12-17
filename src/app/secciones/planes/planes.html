@@ -30,7 +30,9 @@
             class="boton planes__accion"
             [class.boton--primario]="plan.destacado"
             [class.boton--secundario]="!plan.destacado"
-            [href]="enlacePrueba"
+            [href]="enlaceDe(plan)"
+            target="_blank"
+            rel="noopener"
           >
             {{ plan.accion }}
           </a>
@@ -40,7 +42,7 @@
 
     <p class="planes__pie" appRevelar>
       ¿Volúmenes más altos, documentos muy propios o plantillas hechas a tu medida?
-      <a [href]="enlacePrueba">Escríbenos</a> y lo armamos contigo.
+      <a [href]="enlaceVolumen" target="_blank" rel="noopener">Escríbenos</a> y lo armamos contigo.
     </p>
   </div>
 </section>
