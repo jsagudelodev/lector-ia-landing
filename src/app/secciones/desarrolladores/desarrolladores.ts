@@ -65,7 +65,7 @@ export class Desarrolladores {
     { titulo: 'Colección de Postman', texto: 'Todos los endpoints listos para importar, con la autenticación puesta.' },
     { titulo: 'Trabajos en segundo plano', texto: 'Para documentos largos: encolas, y el resultado te llega por webhook.' },
     { titulo: 'Reintentos sin cobro doble', texto: 'Con Idempotency-Key, repetir una solicitud devuelve el mismo resultado.' },
-    { titulo: 'Keys de prueba', texto: 'Integra con datos de ejemplo, sin IA y sin gastar páginas de tu plan.' },
+    { titulo: 'Keys de prueba', texto: 'En el plan Pro: integra con datos de ejemplo, sin IA y sin gastar páginas de tu plan.' },
     { titulo: 'Costo antes de procesar', texto: 'Pregunta cuántas páginas va a descontar un documento antes de enviarlo.' },
     { titulo: 'Errores con código propio', texto: 'Cada fallo trae un código estable y un mensaje que explica qué hacer.' },
   ];

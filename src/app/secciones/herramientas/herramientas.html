@@ -1,0 +1,29 @@
+<section class="seccion" id="herramientas">
+  <div class="contenedor">
+    <header class="seccion__encabezado seccion__encabezado--centrado" appRevelar>
+      <span class="seccion__etiqueta">Pruébalo ahora</span>
+      <h2 class="seccion__titulo">Míralo trabajar con tus archivos, sin cuenta</h2>
+      <p class="seccion__descripcion">
+        Tres herramientas gratis que funcionan hoy. No te pedimos registro ni tarjeta, y tus archivos no se guardan.
+      </p>
+    </header>
+
+    <ul class="herramientas">
+      @for (herramienta of herramientas; track herramienta.ruta) {
+        <li appRevelar>
+          <a class="herramientas__tarjeta" [href]="herramienta.ruta">
+            <span class="herramientas__marca">Gratis · sin registro</span>
+            <h3 class="herramientas__titulo">{{ herramienta.titulo }}</h3>
+            <p class="herramientas__texto">{{ herramienta.texto }}</p>
+            <span class="herramientas__accion">{{ herramienta.accion }} <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      }
+    </ul>
+
+    <p class="herramientas__pie" appRevelar>
+      ¿Tus documentos son PDF o fotos y no XML? El lector completo los convierte en datos.
+      <a [href]="enlacePrueba">Pide una prueba</a>
+    </p>
+  </div>
+</section>

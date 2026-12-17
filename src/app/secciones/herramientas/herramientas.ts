@@ -1,0 +1,47 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { Revelar } from '../../compartido/revelar';
+import { enlacePrueba } from '../../configuracion/sitio';
+
+interface IHerramienta {
+  readonly ruta: string;
+  readonly titulo: string;
+  readonly texto: string;
+  readonly accion: string;
+}
+
+/**
+ * «Pruébalo ahora»: las tres herramientas gratis, a la vista en el inicio. Funcionan sin cuenta, y es la
+ * forma más rápida de que alguien vea el producto trabajando antes de escribirnos. Cada una también tiene su
+ * página propia (es lo que la hace aparecer en las búsquedas), de ahí que sean enlaces y no un formulario aquí.
+ */
+@Component({
+  selector: 'app-herramientas',
+  imports: [Revelar],
+  templateUrl: './herramientas.html',
+  styleUrl: './herramientas.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class Herramientas {
+  protected readonly enlacePrueba = enlacePrueba();
+
+  protected readonly herramientas: readonly IHerramienta[] = [
+    {
+      ruta: '/xml-dian-a-excel',
+      titulo: 'XML de la DIAN a Excel',
+      texto: 'Sube hasta 50 facturas electrónicas y descarga un Excel con una hoja de facturas y otra de productos.',
+      accion: 'Convertir mis XML',
+    },
+    {
+      ruta: '/revisar-factura-electronica',
+      titulo: 'Revisa tu factura',
+      texto: 'Mira si cuadra: los totales, los ítems, el dígito de verificación de los NIT y las fechas.',
+      accion: 'Revisar mi factura',
+    },
+    {
+      ruta: '/digito-de-verificacion-nit',
+      titulo: 'Dígito de verificación del NIT',
+      texto: 'Escribe el NIT y calculamos el dígito con el módulo 11 de la DIAN, en tu navegador: el número no sale de tu computador.',
+      accion: 'Calcular el dígito',
+    },
+  ];
+}
