@@ -42,14 +42,14 @@ export class Planes {
     {
       nombre: 'Free',
       mensaje: MENSAJE_CUENTA_FREE,
-      precio: 'Gratis',
-      nota: '20 páginas al mes, para siempre',
-      descripcion: 'Para probar con tus propios documentos, sin fecha de vencimiento.',
+      precio: '$0 COP',
+      nota: '40 créditos al mes, para siempre',
+      descripcion: 'Para pruebas iniciales con documentos no confidenciales, sin fecha de vencimiento.',
       incluye: [
         'Desde el panel, sin programar',
         'Plantillas en 1 clic o desde texto',
-        'Facturas en XML sin descontar páginas',
-        'Sin tarjeta de crédito',
+        'Facturas en XML sin descontar créditos',
+        'Uso recomendado solo para pruebas y documentos no confidenciales',
       ],
       accion: 'Crear mi cuenta gratis',
       destacado: false,
@@ -57,8 +57,8 @@ export class Planes {
     {
       nombre: 'Starter',
       mensaje: 'Hola, quiero empezar con el plan Starter de Lector PDF IA.',
-      precio: '$30.000 COP / mes',
-      nota: '400 páginas al mes',
+      precio: '$19.900 COP / mes',
+      nota: '300 créditos al mes',
       descripcion: 'Para quien procesa facturas cada semana: lotes, Excel listo para tu ERP y la API.',
       incluye: [
         'Carga por lotes (hasta 50 documentos)',
@@ -72,12 +72,12 @@ export class Planes {
     {
       nombre: 'Pro',
       mensaje: 'Hola, quiero empezar con el plan Pro de Lector PDF IA.',
-      precio: '$100.000 COP / mes',
-      nota: '2.000 páginas al mes',
+      precio: '$59.900 COP / mes',
+      nota: '2.000 créditos al mes',
       descripcion: 'Para empresas con mucho volumen, webhooks y entornos de prueba.',
       incluye: [
         'Todo lo del plan Starter',
-        'Cinco veces las páginas de Starter',
+        'Más de 6 veces los créditos de Starter',
         'Keys de prueba (sandbox) sin costo',
         'Mayor concurrencia (60 solicitudes por minuto)',
       ],
