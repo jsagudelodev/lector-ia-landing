@@ -25,16 +25,26 @@
               <li>{{ item }}</li>
             }
           </ul>
-          <a
-            class="boton planes__accion"
-            [class.boton--primario]="plan.destacado"
-            [class.boton--secundario]="!plan.destacado"
-            [href]="enlaceDe(plan)"
-            target="_blank"
-            rel="noopener"
-          >
-            {{ plan.accion }}
-          </a>
+          @if (plan.nombre === 'Free') {
+            <button
+              type="button"
+              class="boton planes__accion boton--secundario"
+              (click)="demo.abrir()"
+            >
+              {{ plan.accion }}
+            </button>
+          } @else {
+            <a
+              class="boton planes__accion"
+              [class.boton--primario]="plan.destacado"
+              [class.boton--secundario]="!plan.destacado"
+              [href]="enlaceDe(plan)"
+              target="_blank"
+              rel="noopener"
+            >
+              {{ plan.accion }}
+            </a>
+          }
         </li>
       }
     </ul>

@@ -1,0 +1,69 @@
+@if (modal.abierto()) {
+  <div class="demo-backdrop" (click)="cerrar()" role="presentation">
+    <div
+      class="demo-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="demo-modal-title"
+      (click)="$event.stopPropagation()"
+    >
+      <button type="button" class="demo-dialog__close" (click)="cerrar()" aria-label="Cerrar">×</button>
+
+      @if (exito(); as mensaje) {
+        <div class="demo-success">
+          <span class="demo-success__badge">Correo enviado</span>
+          <h2 id="demo-modal-title">Revisa tu bandeja de entrada</h2>
+          <p>{{ mensaje }}</p>
+          <div class="demo-dialog__actions">
+            <a class="boton boton--primario" [href]="urlPanel" target="_blank" rel="noopener">Ir al panel</a>
+            <button type="button" class="boton boton--secundario" (click)="cerrar()">Listo</button>
+          </div>
+        </div>
+      } @else {
+        <span class="demo-dialog__tag">Plan Free · 40 créditos gratis</span>
+        <h2 id="demo-modal-title">Pide tu cuenta demo</h2>
+        <p class="demo-dialog__sub">
+          Te enviamos un enlace a tu correo para activar tu acceso y probar con nuestros PDFs o los tuyos (solo documentos no confidenciales).
+        </p>
+
+        @if (error(); as err) {
+          <p class="demo-dialog__error" role="alert">{{ err }}</p>
+        }
+
+        <form class="demo-form" (ngSubmit)="enviar()" novalidate>
+          <label class="demo-field">
+            <span>Correo electrónico</span>
+            <input
+              type="email"
+              name="email"
+              [(ngModel)]="email"
+              placeholder="tu@empresa.com"
+              autocomplete="email"
+              required
+            />
+          </label>
+
+          <label class="demo-field">
+            <span>Nombre o empresa <small>(opcional)</small></span>
+            <input
+              type="text"
+              name="empresa"
+              [(ngModel)]="empresa"
+              placeholder="Ej. Importadora Andina"
+              maxlength="120"
+            />
+          </label>
+
+          <button type="submit" class="boton boton--primario demo-form__submit" [disabled]="enviando()">
+            {{ enviando() ? 'Enviando acceso…' : 'Enviar acceso a mi correo' }}
+          </button>
+        </form>
+
+        <p class="demo-dialog__alt">
+          ¿Prefieres atención directa?
+          <a [href]="whatsappFallback" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+        </p>
+      }
+    </div>
+  </div>
+}

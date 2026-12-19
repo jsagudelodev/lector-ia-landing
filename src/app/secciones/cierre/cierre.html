@@ -7,9 +7,9 @@
         Empieza con el plan Free: 40 créditos al mes (para pruebas con documentos no confidenciales), sin tarjeta y sin fecha de vencimiento. Escríbenos qué documentos lees y te abrimos la cuenta.
       </p>
       <div class="llamado__acciones">
-        <a class="boton boton--primario boton--grande" [href]="enlaceCuentaFree" target="_blank" rel="noopener">
-          <app-icono-whatsapp /> Crear mi cuenta gratis
-        </a>
+        <button type="button" class="boton boton--primario boton--grande" (click)="demo.abrir()">
+          Pedir cuenta demo gratis
+        </button>
         <a class="boton boton--secundario boton--grande" [href]="sitio.urlPanel">Ya tengo cuenta</a>
       </div>
     </div>

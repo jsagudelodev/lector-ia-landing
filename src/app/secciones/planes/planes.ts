@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { CuentaDemoService } from '../../compartido/cuenta-demo.service';
 import { Revelar } from '../../compartido/revelar';
 import { MENSAJE_CUENTA_FREE, enlaceWhatsapp } from '../../configuracion/sitio';
 
@@ -30,6 +31,7 @@ interface IPlan {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Planes {
+  protected readonly demo = inject(CuentaDemoService);
   protected readonly enlaceVolumen = enlaceWhatsapp('Hola, tengo un volumen alto de documentos y quiero armar un plan a mi medida.');
 
   protected enlaceDe(plan: IPlan): string {
@@ -51,7 +53,7 @@ export class Planes {
         'Facturas en XML sin descontar créditos',
         'Uso recomendado solo para pruebas y documentos no confidenciales',
       ],
-      accion: 'Crear mi cuenta gratis',
+      accion: 'Pedir cuenta demo gratis',
       destacado: false,
     },
     {
