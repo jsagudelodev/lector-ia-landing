@@ -9,7 +9,7 @@
         que usan nuestros clientes, probado con tu propio documento.
       </p>
 
-      @if (!resultado() && !leyendo()) {
+      @if (!resultado() && !leyendo() && !sinCupo()) {
         <div
           class="zona"
           [class.zona--encima]="arrastrando()"

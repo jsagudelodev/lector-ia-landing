@@ -381,10 +381,15 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    align-self: center;
+    gap: 2px;
+    padding: 10px 10px;
+    border-radius: 9999px;
+    border: 1px solid rgb(168 85 247 / 0.35);
+    background: rgb(168 85 247 / 0.12);
     font-size: var(--texto-xs);
     font-weight: 700;
-    color: #c084fc;
+    color: #d8b4fe;
   }
 
   &__estado {
@@ -417,14 +422,15 @@
 
   &__json {
     margin: 0 0 12px;
-    padding: 10px;
-    max-height: 9.5rem;
-    overflow: auto;
+    padding: 12px;
+    overflow: hidden;
+    white-space: pre-wrap;
+    word-break: break-word;
     border-radius: 8px;
     background: rgb(2 6 23 / 0.85);
     border: 1px solid var(--color-borde-fuerte);
-    font-size: 11px;
-    line-height: 1.4;
+    font-size: 11.5px;
+    line-height: 1.45;
     color: #a5f3fc;
   }
 
