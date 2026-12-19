@@ -45,10 +45,80 @@
       @if (sinCupo()) {
         <div class="limite" role="alert">
           <p>{{ error() }}</p>
-          <a class="boton boton--primario" [href]="enlaceVolumen" target="_blank" rel="noopener">Escribirnos por WhatsApp</a>
+          <p class="limite__ayuda">
+            Mientras tanto, mira el reel interactivo de abajo, revisa tu XML DIAN gratis al instante o escríbenos para activar tus 40 créditos Free.
+          </p>
+          <div class="limite__acciones">
+            <a class="boton boton--primario" [href]="enlaceVolumen" target="_blank" rel="noopener">Escribirnos por WhatsApp</a>
+            <a class="boton boton--secundario" href="/revisa-tu-factura-electronica">Revisar XML DIAN gratis</a>
+          </div>
         </div>
       } @else if (error(); as mensaje) {
         <p class="aviso aviso--error" role="alert">{{ mensaje }}</p>
+      }
+
+      @if (!resultado() && !leyendo()) {
+        <div
+          class="reel"
+          aria-label="Demostración interactiva de extracción"
+          (mouseenter)="reelPausado.set(true)"
+          (mouseleave)="reelPausado.set(false)"
+        >
+          <div class="reel__encabezado">
+            <span class="reel__insignia">● En vivo · Así funciona por dentro</span>
+            <div class="reel__pestanas" role="tablist">
+              @for (item of escenas; track item.id; let i = $index) {
+                <button
+                  type="button"
+                  role="tab"
+                  class="reel__pestana"
+                  [class.reel__pestana--activa]="escenaActiva() === i"
+                  [attr.aria-selected]="escenaActiva() === i"
+                  (click)="elegirEscena(i)"
+                >
+                  {{ item.etiqueta }}
+                </button>
+              }
+            </div>
+          </div>
+
+          @let actual = escena();
+          <div class="reel__marco">
+            <div class="reel__pdf">
+              <div class="reel__escaner" aria-hidden="true"></div>
+              <div class="reel__barra">
+                <span class="reel__punto"></span>
+                <span>{{ actual.resultado.filename }}</span>
+                <span class="reel__pag">{{ actual.resultado.pages }} pág.</span>
+              </div>
+              <ul class="reel__lineas">
+                @for (linea of actual.pdfLineas; track linea.etiqueta) {
+                  <li [class.reel__linea--resaltada]="linea.resaltado">
+                    <span class="reel__clave">{{ linea.etiqueta }}</span>
+                    <strong>{{ linea.valor }}</strong>
+                  </li>
+                }
+              </ul>
+            </div>
+
+            <div class="reel__flecha" aria-hidden="true">
+              <span>IA</span>
+              <span>→</span>
+            </div>
+
+            <div class="reel__salida">
+              <div class="reel__estado" [class.reel__estado--revisar]="actual.estado === 'revisar'">
+                {{ actual.estadoTexto }}
+              </div>
+              <p class="reel__titulo">{{ actual.titulo }}</p>
+              <p class="reel__subtitulo">{{ actual.subtitulo }}</p>
+              <pre class="reel__json"><code>{{ jsonEscena() }}</code></pre>
+              <button type="button" class="boton boton--primario reel__boton" (click)="verResultadoEjemplo()">
+                Explorar resultado completo ↓
+              </button>
+            </div>
+          </div>
+        </div>
       }
 
       <ul class="herramienta__garantias">

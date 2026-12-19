@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, computed, inject, signal } from '@angular/core';
 import { SIN_CONEXION, mensajeDeError, urlHerramienta } from '../../compartido/api-herramientas';
 import { Metadatos } from '../../compartido/metadatos';
 import { enlaceWhatsapp } from '../../configuracion/sitio';
@@ -93,6 +93,128 @@ function legible(clave: string): string {
  * Herramienta gratis «Lee tu primera factura» (la única con IA): sube un PDF o una foto, sin cuenta, y mira el
  * resultado con de dónde salió cada dato. Es el producto mismo en pequeño, con topes en el servidor.
  */
+interface IEscenaReel {
+  readonly id: string;
+  readonly etiqueta: string;
+  readonly titulo: string;
+  readonly subtitulo: string;
+  readonly estado: 'bien' | 'revisar';
+  readonly estadoTexto: string;
+  readonly pdfLineas: readonly { readonly etiqueta: string; readonly valor: string; readonly resaltado?: boolean }[];
+  readonly resultado: IResultado;
+}
+
+const ESCENAS_REEL: readonly IEscenaReel[] = [
+  {
+    id: 'factura',
+    etiqueta: 'Factura electrónica',
+    titulo: 'Factura FE-1043 · Soluciones Andinas S.A.S.',
+    subtitulo: 'Extracción con evidencia literal en página y validación aritmética automática.',
+    estado: 'bien',
+    estadoTexto: '✓ Todo cuadra · Subtotal + IVA = Total',
+    pdfLineas: [
+      { etiqueta: 'Documento', valor: 'FACTURA DE VENTA FE-1043', resaltado: true },
+      { etiqueta: 'Emisor', valor: 'Soluciones Andinas S.A.S. · NIT 901.234.567-7', resaltado: true },
+      { etiqueta: 'Subtotal', valor: '$ 1.000.000' },
+      { etiqueta: 'IVA 19%', valor: '$ 190.000' },
+      { etiqueta: 'Total a pagar', valor: '$ 1.190.000 COP', resaltado: true },
+    ],
+    resultado: {
+      filename: 'factura-FE-1043.pdf',
+      provider: 'gemini',
+      pages: 1,
+      text_layer: true,
+      review: { recommended: false, reasons: [] },
+      warnings: [],
+      data: {
+        numero_factura: 'FE-1043',
+        fecha_emision: '2026-12-15',
+        moneda: 'COP',
+        emisor: { nombre: 'Soluciones Andinas S.A.S.', nit: '901.234.567-7' },
+        subtotal: 1000000,
+        iva: 190000,
+        total: 1190000,
+      },
+      evidence: {
+        numero_factura: { page: 1, text: 'FE-1043', verified: true },
+        'emisor.nit': { page: 1, text: '901.234.567-7', verified: true },
+        total: { page: 1, text: '$ 1.190.000', verified: true },
+      },
+    },
+  },
+  {
+    id: 'declaracion',
+    etiqueta: 'Declaración DIAN',
+    titulo: 'Declaración de importación · 14 ítems',
+    subtitulo: 'Detecta automáticamente cuando un subtotal de aduana no suma con sus tributos.',
+    estado: 'revisar',
+    estadoTexto: '! Revisar · Total tributos difiere en $12.400',
+    pdfLineas: [
+      { etiqueta: 'Formulario', valor: 'DECLARACIÓN DE IMPORTACIÓN 500', resaltado: true },
+      { etiqueta: 'Importador', valor: 'Importadora Pacífico S.A. · NIT 800.452.110-2', resaltado: true },
+      { etiqueta: 'Valor FOB', valor: 'USD 18.450,00' },
+      { etiqueta: 'Arancel + IVA', valor: '$ 21.840.000' },
+      { etiqueta: 'Total liquidado', valor: '$ 21.852.400 COP', resaltado: true },
+    ],
+    resultado: {
+      filename: 'declaracion-500.pdf',
+      provider: 'gemini',
+      pages: 3,
+      text_layer: true,
+      review: { recommended: true, reasons: ['El total liquidado difiere de la suma arancel + IVA.'] },
+      warnings: [{ code: 'total_mismatch', field: 'total', message: 'La suma de arancel e IVA ($21.840.000) no coincide con el total ($21.852.400).' }],
+      data: {
+        numero_factura: 'DIM-2026-0891',
+        fecha_emision: '2026-12-10',
+        moneda: 'COP',
+        emisor: { nombre: 'Importadora Pacífico S.A.', nit: '800.452.110-2' },
+        subtotal: 21840000,
+        total: 21852400,
+      },
+      evidence: {
+        numero_factura: { page: 1, text: 'DIM-2026-0891', verified: true },
+        'emisor.nit': { page: 1, text: '800.452.110-2', verified: true },
+        total: { page: 3, text: '$ 21.852.400', verified: true },
+      },
+    },
+  },
+  {
+    id: 'extracto',
+    etiqueta: 'Extracto bancario',
+    titulo: 'Extracto mensual · 48 movimientos',
+    subtitulo: 'Convierte tablas de varias páginas en filas limpias listas para Excel o tu ERP.',
+    estado: 'bien',
+    estadoTexto: '✓ Todo cuadra · Saldo inicial + movimientos = Saldo final',
+    pdfLineas: [
+      { etiqueta: 'Entidad', valor: 'Banco Comercial · Cuenta Corriente *4821', resaltado: true },
+      { etiqueta: 'Periodo', valor: '01/11/2026 al 30/11/2026', resaltado: true },
+      { etiqueta: 'Saldo anterior', valor: '$ 42.300.000' },
+      { etiqueta: 'Movimientos', valor: '48 registros consolidados' },
+      { etiqueta: 'Nuevo saldo', valor: '$ 58.910.500 COP', resaltado: true },
+    ],
+    resultado: {
+      filename: 'extracto-nov-2026.pdf',
+      provider: 'gemini',
+      pages: 4,
+      text_layer: true,
+      review: { recommended: false, reasons: [] },
+      warnings: [],
+      data: {
+        numero_factura: 'EXT-2026-11',
+        fecha_emision: '2026-11-30',
+        moneda: 'COP',
+        emisor: { nombre: 'Banco Comercial · Cuenta *4821' },
+        subtotal: 42300000,
+        total: 58910500,
+      },
+      evidence: {
+        numero_factura: { page: 1, text: 'Cuenta Corriente *4821', verified: true },
+        total: { page: 4, text: '$ 58.910.500', verified: true },
+      },
+    },
+  },
+];
+
 @Component({
   selector: 'app-lee-tu-factura',
   imports: [Cierre],
@@ -102,6 +224,7 @@ function legible(clave: string): string {
 })
 export class LeeTuFactura {
   private readonly metadatos = inject(Metadatos);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly dinero = new Intl.NumberFormat('es-CO', { maximumFractionDigits: 2 });
 
   protected readonly enlaceCuenta = enlaceWhatsapp('Hola, probé la lectura gratis de facturas y quiero crear mi cuenta.');
@@ -114,6 +237,22 @@ export class LeeTuFactura {
   protected readonly error = signal<string | null>(null);
   /** Cuando el servidor dice «ya no hay más hoy» el camino no es reintentar, es escribirnos. */
   protected readonly sinCupo = signal(false);
+  protected readonly escenas = ESCENAS_REEL;
+  protected readonly escenaActiva = signal(0);
+  protected readonly reelPausado = signal(false);
+  protected readonly escena = computed(() => this.escenas[this.escenaActiva()]);
+  protected readonly jsonEscena = computed(() => JSON.stringify(this.escena().resultado.data, null, 2));
+
+  protected elegirEscena(indice: number): void {
+    this.escenaActiva.set(indice);
+    this.reelPausado.set(true);
+  }
+
+  protected verResultadoEjemplo(): void {
+    this.error.set(null);
+    this.sinCupo.set(false);
+    this.resultado.set(this.escena().resultado);
+  }
 
   protected readonly campos = computed<readonly ICampo[]>(() => {
     const r = this.resultado();
@@ -143,6 +282,14 @@ export class LeeTuFactura {
       titulo: 'Lee tu factura con IA, gratis · Lector PDF IA',
       descripcion:
         'Sube una factura en PDF o una foto y mira cada dato con la página de donde salió. Gratis, sin registrarte: pruébalo con tu propio documento.',
+    });
+    afterNextRender(() => {
+      const id = setInterval(() => {
+        if (!this.reelPausado() && !this.resultado() && !this.leyendo()) {
+          this.escenaActiva.update((i) => (i + 1) % this.escenas.length);
+        }
+      }, 4800);
+      this.destroyRef.onDestroy(() => clearInterval(id));
     });
   }
 
