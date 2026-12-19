@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { MENSAJE_CUENTA_FREE, enlaceWhatsapp } from '../../configuracion/sitio';
+import { SITIO } from '../../configuracion/sitio';
 
 interface ICampoDemo {
   readonly clave: string;
@@ -13,7 +13,7 @@ interface ICampoDemo {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Portada {
-  protected readonly enlaceCuentaFree = enlaceWhatsapp(MENSAJE_CUENTA_FREE);
+  protected readonly enlaceCuentaFree = SITIO.urlRegistro;
 
   /** Datos ficticios: la animación muestra la forma de la respuesta, no un cliente real. */
   protected readonly campos: readonly ICampoDemo[] = [

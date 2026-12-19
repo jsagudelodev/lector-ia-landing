@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { MENSAJE_CUENTA_FREE, SITIO, enlaceWhatsapp } from '../../configuracion/sitio';
+import { SITIO } from '../../configuracion/sitio';
 
 @Component({
   selector: 'app-encabezado',
@@ -9,7 +9,7 @@ import { MENSAJE_CUENTA_FREE, SITIO, enlaceWhatsapp } from '../../configuracion/
 })
 export class Encabezado {
   protected readonly sitio = SITIO;
-  protected readonly enlaceCuentaFree = enlaceWhatsapp(MENSAJE_CUENTA_FREE);
+  protected readonly enlaceCuentaFree = SITIO.urlRegistro;
   protected readonly menuAbierto = signal(false);
 
   protected readonly enlaces = [
