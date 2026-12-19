@@ -12,7 +12,7 @@ describe('Inicio', () => {
     await fixture.whenStable();
     const pagina = fixture.nativeElement as HTMLElement;
 
-    expect(pagina.querySelector('h1')?.textContent).toContain('convertidos en datos');
+    expect(pagina.querySelector('h1')?.textContent).toContain('convertir PDFs a JSON estructurado');
   });
 
   it('tiene todas las secciones a las que enlaza el menú', async () => {
