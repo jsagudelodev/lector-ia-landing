@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Revelar } from '../../compartido/revelar';
-import { MENSAJE_CUENTA_FREE, SITIO, enlaceWhatsapp } from '../../configuracion/sitio';
+import { MENSAJE_CUENTA_FREE, enlaceWhatsapp } from '../../configuracion/sitio';
 
 interface IPlan {
   readonly nombre: string;
@@ -33,7 +33,7 @@ export class Planes {
   protected readonly enlaceVolumen = enlaceWhatsapp('Hola, tengo un volumen alto de documentos y quiero armar un plan a mi medida.');
 
   protected enlaceDe(plan: IPlan): string {
-    return plan.nombre === 'Free' ? SITIO.urlRegistro : enlaceWhatsapp(plan.mensaje);
+    return enlaceWhatsapp(plan.mensaje);
   }
 
   // Sin «página de más»: el servicio no cobra excedente todavía (BL-35). Al acabarse la cuota, espera al

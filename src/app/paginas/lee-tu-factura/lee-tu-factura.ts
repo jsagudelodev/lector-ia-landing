@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { SIN_CONEXION, mensajeDeError, urlHerramienta } from '../../compartido/api-herramientas';
 import { Metadatos } from '../../compartido/metadatos';
-import { SITIO, enlaceWhatsapp } from '../../configuracion/sitio';
+import { enlaceWhatsapp } from '../../configuracion/sitio';
 import { Cierre } from '../../secciones/cierre/cierre';
 
 interface IEvidencia {
@@ -104,7 +104,7 @@ export class LeeTuFactura {
   private readonly metadatos = inject(Metadatos);
   private readonly dinero = new Intl.NumberFormat('es-CO', { maximumFractionDigits: 2 });
 
-  protected readonly enlaceCuenta = SITIO.urlRegistro;
+  protected readonly enlaceCuenta = enlaceWhatsapp('Hola, probé la lectura gratis de facturas y quiero crear mi cuenta.');
   protected readonly enlaceVolumen = enlaceWhatsapp(
     'Hola, probé la lectura gratis de facturas y quiero leer documentos más largos o más cantidad.',
   );

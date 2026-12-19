@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Revelar } from '../../compartido/revelar';
-import { SITIO } from '../../configuracion/sitio';
+import { MENSAJE_CUENTA_FREE, enlaceWhatsapp } from '../../configuracion/sitio';
 
 interface IHerramienta {
   readonly ruta: string;
@@ -22,7 +22,7 @@ interface IHerramienta {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Herramientas {
-  protected readonly enlaceCuentaFree = SITIO.urlRegistro;
+  protected readonly enlaceCuentaFree = enlaceWhatsapp(MENSAJE_CUENTA_FREE);
 
   protected readonly herramientas: readonly IHerramienta[] = [
     {
