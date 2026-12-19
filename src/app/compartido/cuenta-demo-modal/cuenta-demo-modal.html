@@ -54,6 +54,10 @@
             />
           </label>
 
+          @if (claveCaptcha) {
+            <app-turnstile [claveSitio]="claveCaptcha" (token)="guardarToken($event)" (noCargo)="captchaNoCargo()" />
+          }
+
           <button type="submit" class="boton boton--primario demo-form__submit" [disabled]="enviando()">
             {{ enviando() ? 'Enviando acceso…' : 'Enviar acceso a mi correo' }}
           </button>

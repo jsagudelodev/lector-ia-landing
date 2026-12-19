@@ -23,6 +23,13 @@ export const SITIO = {
   urlApi: 'https://lector-ia-api.ingeniolabs.app',
   /** El backend corriendo en tu máquina (`uvicorn`, puerto 8000), para probar las herramientas en local. */
   urlApiLocal: 'http://127.0.0.1:8000',
+  /**
+   * Clave PÚBLICA del captcha de Cloudflare Turnstile (la secreta vive solo en el backend, `TURNSTILE_SECRET_KEY`).
+   * Vacía = el formulario de cuenta demo no muestra captcha. Pásala aquí ANTES de activar la clave secreta en el
+   * backend, o el formulario dejará de aceptar solicitudes. Para probar en local, Cloudflare publica la clave
+   * `1x00000000000000000000AA` (siempre pasa).
+   */
+  turnstileClaveSitio: '',
   /** Documentación de la API (/redoc). */
   urlDocumentacion: 'https://lector-ia-panel.ingeniolabs.app/redoc',
 } as const;

@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, computed, inject, signal } from '@angular/core';
-import { SIN_CONEXION, mensajeDeError, urlHerramienta } from '../../compartido/api-herramientas';
+import { CuentaDemoService } from '../../compartido/cuenta-demo.service';
 import { Metadatos } from '../../compartido/metadatos';
 import { enlaceWhatsapp } from '../../configuracion/sitio';
 import { Cierre } from '../../secciones/cierre/cierre';
@@ -75,10 +75,6 @@ const NOMBRES: Readonly<Record<string, string>> = {
 const TOTALES = new Set(['subtotal', 'descuentos', 'iva', 'impuesto_consumo', 'retencion_fuente', 'retencion_iva', 'retencion_ica', 'total']);
 /** Cómo se llama un elemento de cada lista: «Ítem 1», no «Ítems 1». */
 const SINGULAR: Readonly<Record<string, string>> = { items: 'Ítem' };
-
-/** Qué tan grande es lo que aceptamos, antes de gastar una subida: el servidor tiene su propio límite. */
-const MAXIMO_MB = 10;
-const ACEPTADOS = ['.pdf', '.jpg', '.jpeg', '.png', '.webp', '.xml', '.zip'];
 
 function legible(clave: string): string {
   const base = NOMBRES[clave];
@@ -224,18 +220,11 @@ const ESCENAS_REEL: readonly IEscenaReel[] = [
 export class LeeTuFactura {
   private readonly metadatos = inject(Metadatos);
   private readonly destroyRef = inject(DestroyRef);
+  protected readonly demo = inject(CuentaDemoService);
   private readonly dinero = new Intl.NumberFormat('es-CO', { maximumFractionDigits: 2 });
 
   protected readonly enlaceCuenta = enlaceWhatsapp('Hola, probé la lectura gratis de facturas y quiero crear mi cuenta.');
-  protected readonly enlaceVolumen = enlaceWhatsapp(
-    'Hola, probé la lectura gratis de facturas y quiero leer documentos más largos o más cantidad.',
-  );
-  protected readonly arrastrando = signal(false);
-  protected readonly leyendo = signal(false);
   protected readonly resultado = signal<IResultado | null>(null);
-  protected readonly error = signal<string | null>(null);
-  /** Cuando el servidor dice «ya no hay más hoy» el camino no es reintentar, es escribirnos. */
-  protected readonly sinCupo = signal(false);
   protected readonly escenas = ESCENAS_REEL;
   protected readonly escenaActiva = signal(0);
   protected readonly reelPausado = signal(false);
@@ -248,8 +237,6 @@ export class LeeTuFactura {
   }
 
   protected verResultadoEjemplo(): void {
-    this.error.set(null);
-    this.sinCupo.set(false);
     this.resultado.set(this.escena().resultado);
   }
 
@@ -284,7 +271,7 @@ export class LeeTuFactura {
     });
     afterNextRender(() => {
       const id = setInterval(() => {
-        if (!this.reelPausado() && !this.resultado() && !this.leyendo()) {
+        if (!this.reelPausado() && !this.resultado()) {
           this.escenaActiva.update((i) => (i + 1) % this.escenas.length);
         }
       }, 4800);
@@ -292,68 +279,8 @@ export class LeeTuFactura {
     });
   }
 
-  protected alElegir(evento: Event): void {
-    const entrada = evento.target as HTMLInputElement;
-    const elegido = entrada.files?.[0];
-    entrada.value = '';
-    if (elegido) {
-      void this.leer(elegido);
-    }
-  }
-
-  protected alArrastrar(evento: DragEvent, encima: boolean): void {
-    evento.preventDefault();
-    this.arrastrando.set(encima);
-  }
-
-  protected alSoltar(evento: DragEvent): void {
-    evento.preventDefault();
-    this.arrastrando.set(false);
-    const soltado = evento.dataTransfer?.files?.[0];
-    if (soltado) {
-      void this.leer(soltado);
-    }
-  }
-
   protected otra(): void {
     this.resultado.set(null);
-    this.error.set(null);
-    this.sinCupo.set(false);
-  }
-
-  private async leer(archivo: File): Promise<void> {
-    if (this.leyendo()) {
-      return;
-    }
-    const nombre = archivo.name.toLowerCase();
-    if (!ACEPTADOS.some((extension) => nombre.endsWith(extension))) {
-      this.error.set('Sube una factura en PDF o una foto (JPG, PNG o WebP). También leemos el XML.');
-      return;
-    }
-    if (archivo.size > MAXIMO_MB * 1024 * 1024) {
-      this.error.set(`El archivo pesa más de ${MAXIMO_MB} MB. Prueba con solo la factura.`);
-      return;
-    }
-    this.resultado.set(null);
-    this.error.set(null);
-    this.sinCupo.set(false);
-    this.leyendo.set(true);
-    const formulario = new FormData();
-    formulario.append('file', archivo, archivo.name);
-    try {
-      const respuesta = await fetch(urlHerramienta('read-invoice'), { method: 'POST', body: formulario });
-      if (!respuesta.ok) {
-        // 429 (tus pruebas de hoy) y 503 (el cupo del día) son del tope, no un fallo: el camino es escribirnos.
-        this.sinCupo.set(respuesta.status === 429 || respuesta.status === 503);
-        this.error.set(await mensajeDeError(respuesta, 'No pudimos leer la factura.'));
-        return;
-      }
-      this.resultado.set((await respuesta.json()) as IResultado);
-    } catch {
-      this.error.set(SIN_CONEXION);
-    } finally {
-      this.leyendo.set(false);
-    }
   }
 
   /** `data` plano, con la evidencia de cada ruta: las claves de `evidence` son las mismas rutas (`items[0].total`). */

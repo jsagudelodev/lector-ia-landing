@@ -2,62 +2,17 @@
   <section class="herramienta">
     <div class="herramienta__fondo" aria-hidden="true"></div>
     <div class="contenedor herramienta__contenido">
-      <p class="herramienta__etiqueta">Prueba gratis · sin registrarte</p>
-      <h1 class="herramienta__titulo">Sube una factura y mira cómo la <span class="texto-degradado">leemos</span></h1>
+      <p class="herramienta__etiqueta">Demo interactiva · Plan Free con 40 créditos</p>
+      <h1 class="herramienta__titulo">Mira cómo leemos tus <span class="texto-degradado">facturas</span></h1>
       <p class="herramienta__descripcion">
-        PDF o foto: te devolvemos cada dato con la página de donde salió y lo que no cuadra. Es el mismo lector
-        que usan nuestros clientes, probado con tu propio documento.
+        Explora ejemplos reales en vivo o pide tu cuenta demo gratuita (40 créditos) para probar con tus propios PDFs o fotos.
       </p>
 
-      @if (!resultado() && !leyendo() && !sinCupo()) {
-        <div
-          class="zona"
-          [class.zona--encima]="arrastrando()"
-          (dragover)="alArrastrar($event, true)"
-          (dragleave)="alArrastrar($event, false)"
-          (drop)="alSoltar($event)"
-        >
-          <input
-            id="factura"
-            class="zona__entrada"
-            type="file"
-            accept=".pdf,.jpg,.jpeg,.png,.webp,.xml,.zip,application/pdf,image/*"
-            (change)="alElegir($event)"
-          />
-          <label for="factura" class="zona__etiqueta">
-            <span class="zona__icono" aria-hidden="true">⬆</span>
-            <strong>Suelta aquí tu factura</strong>
-            <span class="zona__ayuda">o haz clic para elegirla · PDF o foto, hasta 3 páginas</span>
-          </label>
-        </div>
-      }
+      <div style="display: flex; justify-content: center; margin-bottom: 1.5rem">
+        <button type="button" class="boton boton--primario" (click)="demo.abrir()">Pedir cuenta demo</button>
+      </div>
 
-      @if (leyendo()) {
-        <div class="leyendo" role="status" aria-live="polite">
-          <span class="leyendo__giro" aria-hidden="true"></span>
-          <div>
-            <p class="leyendo__titulo">Leyendo tu factura…</p>
-            <p class="leyendo__texto">Toma unos segundos: la IA lee el documento y busca cada dato en la página.</p>
-          </div>
-        </div>
-      }
-
-      @if (sinCupo()) {
-        <div class="limite" role="alert">
-          <p>{{ error() }}</p>
-          <p class="limite__ayuda">
-            Mientras tanto, mira el reel interactivo de abajo, revisa tu XML DIAN gratis al instante o escríbenos para activar tus 40 créditos Free.
-          </p>
-          <div class="limite__acciones">
-            <a class="boton boton--primario" [href]="enlaceVolumen" target="_blank" rel="noopener">Escribirnos por WhatsApp</a>
-            <a class="boton boton--secundario" href="/revisa-tu-factura-electronica">Revisar XML DIAN gratis</a>
-          </div>
-        </div>
-      } @else if (error(); as mensaje) {
-        <p class="aviso aviso--error" role="alert">{{ mensaje }}</p>
-      }
-
-      @if (!resultado() && !leyendo()) {
+      @if (!resultado()) {
         <div
           class="reel"
           aria-label="Demostración interactiva de extracción"
