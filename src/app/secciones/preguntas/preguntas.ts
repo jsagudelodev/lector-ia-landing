@@ -43,7 +43,7 @@ export class Preguntas {
     {
       pregunta: '¿Cómo se cobra?',
       respuesta:
-        'Por páginas procesadas, descontadas de la cuota mensual de tu plan. Las facturas leídas desde su XML de la DIAN no descuentan páginas, y repetir el mismo documento dentro de las 24 horas tampoco.',
+        'Por créditos consumidos de la cuota mensual de tu plan (1 crédito = 1 página procesada). Las facturas leídas desde su XML de la DIAN no descuentan créditos, y repetir el mismo documento dentro de las 24 horas tampoco.',
     },
   ];
 }

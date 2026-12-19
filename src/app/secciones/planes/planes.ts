@@ -48,6 +48,7 @@ export class Planes {
       nota: '40 créditos al mes, para siempre',
       descripcion: 'Para pruebas iniciales con documentos no confidenciales, sin fecha de vencimiento.',
       incluye: [
+        'Hasta 15 MB y 5 págs por documento · hasta 5 plantillas',
         'Desde el panel, sin programar',
         'Plantillas en 1 clic o desde texto',
         'Facturas en XML sin descontar créditos',
@@ -63,6 +64,7 @@ export class Planes {
       nota: '300 créditos al mes',
       descripcion: 'Para quien procesa facturas cada semana: lotes, Excel listo para tu ERP y la API.',
       incluye: [
+        'Hasta 15 MB y 25 págs por documento · hasta 5 plantillas',
         'Carga por lotes (hasta 50 documentos)',
         'Excel consolidado y visor editable',
         'API REST y webhooks, con reintentos automáticos',
@@ -78,6 +80,7 @@ export class Planes {
       nota: '2.000 créditos al mes',
       descripcion: 'Para empresas con mucho volumen, webhooks y entornos de prueba.',
       incluye: [
+        'Hasta 50 MB y 50 págs por documento · plantillas ilimitadas',
         'Todo lo del plan Starter',
         'Más de 6 veces los créditos de Starter',
         'Keys de prueba (sandbox) sin costo',

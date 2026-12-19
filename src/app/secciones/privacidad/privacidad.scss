@@ -10,6 +10,12 @@
     radial-gradient(60% 90% at 100% 0%, rgb(129 140 248 / 0.12), transparent 60%),
     var(--color-superficie);
 
+  &__nota {
+    margin: var(--espacio-3) 0 0;
+    color: var(--color-texto-suave);
+    font-size: var(--texto-sm);
+  }
+
   &__lista {
     display: grid;
     gap: var(--espacio-5);

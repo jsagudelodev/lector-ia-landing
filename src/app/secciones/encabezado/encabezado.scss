@@ -138,4 +138,14 @@
   .encabezado__marca span {
     display: none;
   }
+
+  .encabezado__acciones {
+    gap: var(--espacio-3);
+
+    .boton--primario {
+      padding: 0.5rem 0.85rem;
+      font-size: var(--texto-sm);
+      white-space: nowrap;
+    }
+  }
 }

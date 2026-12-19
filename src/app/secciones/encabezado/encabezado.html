@@ -18,7 +18,7 @@
 
     <div class="encabezado__acciones">
       <a class="boton boton--secundario encabezado__enlace--panel" [href]="sitio.urlPanel">Entrar</a>
-      <a class="boton boton--primario" [href]="enlaceCuentaFree" target="_blank" rel="noopener">Empezar gratis</a>
+      <button type="button" class="boton boton--primario" (click)="demo.abrir(); cerrarMenu()">Pedir cuenta demo gratis</button>
       <button
         class="encabezado__menu"
         type="button"
