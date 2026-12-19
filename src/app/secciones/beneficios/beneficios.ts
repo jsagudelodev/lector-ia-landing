@@ -35,7 +35,7 @@ export class Beneficios {
     {
       icono: '⚡',
       titulo: 'La factura electrónica, exacta',
-      texto: 'Si tienes el XML de la DIAN, se lee sin IA: exacto, en milisegundos y sin descontar páginas de tu plan.',
+      texto: 'Si tienes el XML de la DIAN, se lee sin IA: exacto, en milisegundos y sin descontar créditos de tu plan.',
     },
     {
       icono: '🧩',
