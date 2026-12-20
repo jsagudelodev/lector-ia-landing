@@ -49,5 +49,11 @@ export class Herramientas {
       texto: 'Escribe el NIT y calculamos el dígito con el módulo 11 de la DIAN, en tu navegador: el número no sale de tu computador.',
       accion: 'Calcular el dígito',
     },
+    {
+      ruta: '/unir-pdf-gratis',
+      titulo: 'Unir PDFs gratis',
+      texto: 'Combina facturas, órdenes y soportes en un solo PDF en tu navegador, sin subir archivos ni registrarte.',
+      accion: 'Unir mis PDFs',
+    },
   ];
 }

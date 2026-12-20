@@ -1,0 +1,170 @@
+<main>
+  <section class="herramienta">
+    <div class="herramienta__fondo" aria-hidden="true"></div>
+    <div class="contenedor herramienta__contenido">
+      <p class="herramienta__etiqueta">Herramienta gratis · 100 % en tu navegador</p>
+      <h1 class="herramienta__titulo">Une varios <span class="texto-degradado">PDFs en uno</span> al instante</h1>
+      <p class="herramienta__descripcion">
+        Junta facturas, órdenes de compra y soportes en un solo documento. Todo ocurre en tu computador:
+        tus archivos no se suben a ningún servidor.
+      </p>
+
+      <div
+        class="zona"
+        [class.zona--encima]="arrastrando()"
+        (dragover)="alArrastrar($event, true)"
+        (dragleave)="alArrastrar($event, false)"
+        (drop)="alSoltar($event)"
+      >
+        <input
+          id="pdfs-unir"
+          class="zona__entrada"
+          type="file"
+          accept=".pdf,application/pdf"
+          multiple
+          (change)="alElegir($event)"
+        />
+        <label for="pdfs-unir" class="zona__etiqueta">
+          <span class="zona__icono" aria-hidden="true">⬆</span>
+          <strong>Suelta aquí tus PDFs</strong>
+          <span class="zona__ayuda">o haz clic para elegirlos · hasta {{ maxArchivos }} archivos</span>
+        </label>
+      </div>
+
+      @if (descartados() > 0) {
+        <p class="aviso aviso--suave">
+          Dejamos fuera {{ descartados() }} {{ descartados() === 1 ? 'archivo' : 'archivos' }}: aquí solo se unen PDFs.
+        </p>
+      }
+
+      @if (archivos().length > 0) {
+        <div class="lista">
+          <div class="lista__cabecera">
+            <span>
+              <strong>{{ archivos().length }} {{ archivos().length === 1 ? 'PDF seleccionado' : 'PDFs seleccionados' }}</strong>
+              · {{ pesoTotal() }}
+            </span>
+            <button type="button" class="lista__limpiar" (click)="limpiar()">Quitar todos</button>
+          </div>
+
+          <ul class="lista__archivos">
+            @for (archivo of archivos(); track $index; let indice = $index; let ultimo = $last) {
+              <li class="lista__archivo">
+                <span class="lista__orden">{{ indice + 1 }}</span>
+                <div class="lista__info">
+                  <span class="lista__nombre" [title]="archivo.name">{{ archivo.name }}</span>
+                  <small class="lista__peso">{{ formatearTamano(archivo.size) }}</small>
+                </div>
+                <div class="lista__acciones">
+                  <button
+                    type="button"
+                    class="lista__mover"
+                    [disabled]="indice === 0"
+                    [attr.aria-label]="'Subir ' + archivo.name"
+                    title="Subir"
+                    (click)="mover(indice, -1)"
+                  >↑</button>
+                  <button
+                    type="button"
+                    class="lista__mover"
+                    [disabled]="ultimo"
+                    [attr.aria-label]="'Bajar ' + archivo.name"
+                    title="Bajar"
+                    (click)="mover(indice, 1)"
+                  >↓</button>
+                  <button
+                    type="button"
+                    class="lista__quitar"
+                    [attr.aria-label]="'Quitar ' + archivo.name"
+                    title="Quitar"
+                    (click)="quitar(indice)"
+                  >✕</button>
+                </div>
+              </li>
+            }
+          </ul>
+
+          <div class="lista__pie">
+            <label class="lista__salida">
+              <span>Nombre del archivo</span>
+              <input
+                type="text"
+                [value]="nombreSalida()"
+                (input)="nombreSalida.set($any($event.target).value)"
+                placeholder="documento-unido.pdf"
+              />
+            </label>
+
+            <button
+              type="button"
+              class="boton boton--primario boton--grande lista__unir"
+              [disabled]="!puedeUnir()"
+              (click)="unir()"
+            >
+              @if (procesando()) {
+                Uniendo PDFs…
+              } @else if (archivos().length < 2) {
+                Agrega al menos 2 PDFs
+              } @else {
+                Unir {{ archivos().length }} PDFs y descargar
+              }
+            </button>
+          </div>
+        </div>
+      }
+
+      @if (error(); as mensaje) {
+        <p class="aviso aviso--error" role="alert">{{ mensaje }}</p>
+      }
+
+      @if (resultado(); as r) {
+        <div class="aviso aviso--exito unir-exito" role="status">
+          <div>
+            <strong>Listo: uniste {{ r.archivos }} PDFs ({{ r.paginas }} {{ r.paginas === 1 ? 'página' : 'páginas' }}).</strong>
+            Se descargó <span class="mono">{{ r.nombreArchivo }}</span>.
+          </div>
+          <button type="button" class="boton boton--secundario" (click)="volverADescargar()">Volver a descargar</button>
+        </div>
+      }
+
+      <ul class="herramienta__garantias">
+        <li>100 % en tu navegador</li>
+        <li>Tus archivos no salen de tu equipo</li>
+        <li>Sin registro ni marcas de agua</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="contenedor puente">
+      <div>
+        <h2 class="puente__titulo">¿Ahora necesitas sacar los datos de ese PDF a Excel o JSON?</h2>
+        <p class="puente__texto">
+          Con Lector PDF IA extraes facturas, órdenes de compra, declaraciones y extractos en segundos,
+          con la página exacta de donde salió cada dato y listos para tu sistema.
+        </p>
+      </div>
+      <button type="button" class="boton boton--primario boton--grande" (click)="demo.abrir()">Pedir cuenta demo gratis</button>
+    </div>
+  </section>
+
+  <section class="seccion seccion--sin-arriba">
+    <div class="contenedor preguntas-cortas">
+      <h2 class="seccion__titulo">Preguntas frecuentes</h2>
+      <details class="pregunta">
+        <summary>¿Mis documentos se suben a algún servidor?</summary>
+        <p>No. La unión se realiza directamente en la memoria de tu navegador; ningún PDF sale de tu computador.</p>
+      </details>
+      <details class="pregunta">
+        <summary>¿Puedo cambiar el orden antes de unir?</summary>
+        <p>Sí. Usa las flechas ↑ y ↓ junto a cada archivo para acomodar el orden exacto de las páginas.</p>
+      </details>
+      <details class="pregunta">
+        <summary>¿Qué pasa si un PDF tiene contraseña?</summary>
+        <p>Los archivos cifrados no se pueden combinar sin desbloquearlos primero por seguridad del navegador.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<app-cierre />

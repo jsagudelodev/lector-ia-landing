@@ -1,0 +1,145 @@
+@use '../../../estilos/herramienta';
+
+.lista {
+  margin-top: var(--espacio-5);
+  padding: var(--espacio-5);
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-lg);
+  background: var(--color-superficie);
+  text-align: left;
+
+  &__cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--espacio-3);
+    font-size: var(--texto-sm);
+    color: var(--color-texto-suave);
+  }
+
+  &__limpiar,
+  &__mover,
+  &__quitar {
+    border: 0;
+    background: transparent;
+    color: var(--color-texto-tenue);
+    font: inherit;
+    font-size: var(--texto-sm);
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: var(--radio-sm);
+
+    &:hover:not(:disabled) {
+      background: rgb(255 255 255 / 0.08);
+      color: var(--color-texto);
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+  }
+
+  &__archivos {
+    display: grid;
+    gap: var(--espacio-2);
+    max-height: 17rem;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+  }
+
+  &__archivo {
+    display: flex;
+    align-items: center;
+    gap: var(--espacio-3);
+    padding: var(--espacio-2) var(--espacio-3);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio-md);
+    background: rgb(6 8 15 / 0.5);
+    font-size: var(--texto-sm);
+  }
+
+  &__orden {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    background: rgb(56 189 248 / 0.14);
+    color: var(--color-acento, #38bdf8);
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  &__info {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__nombre {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+
+  &__peso {
+    color: var(--color-texto-tenue);
+    font-size: 0.75rem;
+  }
+
+  &__acciones {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    flex-shrink: 0;
+  }
+
+  &__pie {
+    display: grid;
+    gap: var(--espacio-3);
+    margin-top: var(--espacio-4);
+    padding-top: var(--espacio-4);
+    border-top: 1px solid var(--color-borde);
+  }
+
+  &__salida {
+    display: grid;
+    gap: 6px;
+    font-size: var(--texto-sm);
+    color: var(--color-texto-suave);
+
+    input {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border: 1px solid var(--color-borde-fuerte);
+      border-radius: var(--radio-md);
+      background: rgb(6 8 15 / 0.65);
+      color: var(--color-texto);
+      font: inherit;
+
+      &:focus-visible {
+        outline: 2px solid var(--color-acento, #38bdf8);
+        outline-offset: 2px;
+      }
+    }
+  }
+
+  &__unir {
+    width: 100%;
+  }
+}
+
+.unir-exito {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-3);
+  text-align: left;
+}

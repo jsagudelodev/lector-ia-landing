@@ -5,6 +5,7 @@ import { LeeTuFactura } from './paginas/lee-tu-factura/lee-tu-factura';
 import { PrivacidadPagina } from './paginas/privacidad/privacidad';
 import { RevisarFactura } from './paginas/revisar-factura/revisar-factura';
 import { TerminosPagina } from './paginas/terminos/terminos';
+import { UnirPdf } from './paginas/unir-pdf/unir-pdf';
 import { XmlDianExcel } from './paginas/xml-dian-excel/xml-dian-excel';
 
 /**
@@ -17,6 +18,7 @@ export const routes: Routes = [
   { path: 'xml-dian-a-excel', component: XmlDianExcel },
   { path: 'revisar-factura-electronica', component: RevisarFactura },
   { path: 'digito-de-verificacion-nit', component: DigitoNit },
+  { path: 'unir-pdf-gratis', component: UnirPdf },
   { path: 'terminos', component: TerminosPagina },
   { path: 'privacidad', component: PrivacidadPagina },
   { path: '**', redirectTo: '' },
