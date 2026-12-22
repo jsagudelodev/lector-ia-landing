@@ -18,7 +18,7 @@ export class Preguntas {
     {
       pregunta: '¿Guardan mis documentos?',
       respuesta:
-        'No. El documento se lee para darte los datos y no queda guardado. Si lo mandas a procesar en segundo plano, se borra en cuanto termina, y el resultado a las 24 horas.',
+        'Solo por 24 horas. El documento y su resultado se guardan ese tiempo para que puedas revisarlos o reprocesarlos sin volver a subirlos, y después se borran solos. Si lo mandas a procesar en segundo plano, el documento se borra en cuanto termina. En el plan Pro no se guarda nada (Zero-Data Retention).',
     },
     {
       pregunta: '¿Necesito saber programar?',

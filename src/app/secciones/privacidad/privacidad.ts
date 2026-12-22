@@ -12,8 +12,8 @@ import { Revelar } from '../../compartido/revelar';
 export class Privacidad {
   protected readonly garantias = [
     {
-      titulo: 'Tus documentos no se guardan',
-      texto: 'Se leen y se olvidan. Los que van en segundo plano se borran al terminar de procesarse.',
+      titulo: 'Tus documentos se borran a las 24 horas',
+      texto: 'Se guardan solo para que puedas revisarlos o reprocesarlos sin volver a subirlos, y después se borran solos. En el plan Pro no se guarda nada.',
     },
     {
       titulo: 'El visor corre en tu navegador',
