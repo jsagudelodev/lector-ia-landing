@@ -40,7 +40,7 @@ export class Beneficios {
     {
       icono: '🧩',
       titulo: 'Con tu estructura, no la nuestra',
-      texto: 'Pega el JSON que esperas recibir y el servicio lo llena. O parte de una de las 22 plantillas listas y adáptala.',
+      texto: 'Pega el JSON que esperas recibir y el servicio lo llena. O parte de una de las 28 plantillas listas y adáptala.',
     },
     {
       icono: '✅',

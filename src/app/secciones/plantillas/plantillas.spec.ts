@@ -17,11 +17,11 @@ describe('Plantillas', () => {
     await TestBed.configureTestingModule({ imports: [Plantillas] }).compileComponents();
   });
 
-  it('muestra las 22 plantillas sin filtro', async () => {
+  it('muestra las 28 plantillas sin filtro', async () => {
     const fixture = TestBed.createComponent(Plantillas);
     await fixture.whenStable();
 
-    expect(nombresVisibles(fixture.nativeElement)).toHaveLength(22);
+    expect(nombresVisibles(fixture.nativeElement)).toHaveLength(28);
   });
 
   it('al filtrar por país deja las de ese país y las internacionales', async () => {

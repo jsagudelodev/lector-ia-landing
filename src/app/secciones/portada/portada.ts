@@ -27,7 +27,7 @@ export class Portada {
     { clave: 'total', valor: '4998000' },
   ];
 
-  protected readonly garantias = ['Sin guardar tus documentos', '22 plantillas listas', 'API y panel sin código'];
+  protected readonly garantias = ['Sin guardar tus documentos', '28 plantillas listas', 'API y panel sin código'];
 
   /** Cada fila aparece un poco después de la anterior, como si se fuera leyendo. */
   protected retraso(indice: number): string {
