@@ -16,6 +16,8 @@ export const SITIO = {
   whatsapp: '573017657712',
   /** Panel web del cliente. */
   urlPanel: 'https://lector-ia-panel.ingeniolabs.app',
+  /** Alta de la cuenta gratis: el registro público del panel. Todos los botones de «crear cuenta» van aquí. */
+  urlRegistro: 'https://lector-ia-panel.ingeniolabs.app/registro',
   /**
    * API pública: la llaman las herramientas gratis y aparece en los ejemplos de código. En desarrollo
    * (`npm start`) las herramientas usan `urlApiLocal`.

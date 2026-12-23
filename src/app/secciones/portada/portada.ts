@@ -1,6 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { CuentaDemoService } from '../../compartido/cuenta-demo.service';
-import { MENSAJE_CUENTA_FREE, enlaceWhatsapp } from '../../configuracion/sitio';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { SITIO } from '../../configuracion/sitio';
 
 interface ICampoDemo {
   readonly clave: string;
@@ -14,8 +13,7 @@ interface ICampoDemo {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Portada {
-  protected readonly demo = inject(CuentaDemoService);
-  protected readonly enlaceCuentaFree = enlaceWhatsapp(MENSAJE_CUENTA_FREE);
+  protected readonly urlRegistro = SITIO.urlRegistro;
 
   /** Datos ficticios: la animación muestra la forma de la respuesta, no un cliente real. */
   protected readonly campos: readonly ICampoDemo[] = [

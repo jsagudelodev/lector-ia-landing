@@ -1,5 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { CuentaDemoService } from '../../compartido/cuenta-demo.service';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { SITIO } from '../../configuracion/sitio';
 
 @Component({
@@ -10,7 +9,6 @@ import { SITIO } from '../../configuracion/sitio';
 })
 export class Encabezado {
   protected readonly sitio = SITIO;
-  protected readonly demo = inject(CuentaDemoService);
   protected readonly menuAbierto = signal(false);
 
   protected readonly enlaces = [

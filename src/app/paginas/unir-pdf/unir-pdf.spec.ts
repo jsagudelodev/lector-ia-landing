@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { CuentaDemoService } from '../../compartido/cuenta-demo.service';
+import { SITIO } from '../../configuracion/sitio';
 import { UnirPdf } from './unir-pdf';
 
 async function crear() {
@@ -9,7 +9,6 @@ async function crear() {
   return {
     fixture,
     pagina: fixture.nativeElement as HTMLElement,
-    demo: TestBed.inject(CuentaDemoService),
   };
 }
 
@@ -25,7 +24,7 @@ describe('UnirPdf', () => {
     const { pagina } = await crear();
     expect(pagina.querySelector('h1')?.textContent).toContain('PDFs en uno');
     expect(pagina.textContent).toContain('100 % en tu navegador');
-    expect(pagina.textContent).toContain('Pedir cuenta demo gratis');
+    expect(pagina.textContent).toContain('Crear mi cuenta gratis');
   });
 
   it('filtra archivos no PDF, permite reordenar y exige al menos 2 PDFs', async () => {
@@ -54,12 +53,9 @@ describe('UnirPdf', () => {
     expect(nombresDespues).toEqual(['segundo.pdf', 'primero.pdf']);
   });
 
-  it('abre el modal de cuenta demo desde el puente inferior', async () => {
-    const { pagina, demo } = await crear();
-    const btn = Array.from(pagina.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('Pedir cuenta demo gratis'),
-    )!;
-    btn.click();
-    expect(demo.abierto()).toBe(true);
+  it('lleva al registro desde el puente inferior', async () => {
+    const { pagina } = await crear();
+    const enlace = Array.from(pagina.querySelectorAll('a')).find((a) => a.textContent?.includes('Crear mi cuenta gratis'))!;
+    expect(enlace.getAttribute('href')).toBe(SITIO.urlRegistro);
   });
 });

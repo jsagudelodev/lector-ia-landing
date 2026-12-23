@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { descargarArchivo } from '../../compartido/api-herramientas';
-import { CuentaDemoService } from '../../compartido/cuenta-demo.service';
 import { Metadatos } from '../../compartido/metadatos';
+import { SITIO } from '../../configuracion/sitio';
 import { Cierre } from '../../secciones/cierre/cierre';
 
 const MAX_ARCHIVOS = 30;
@@ -29,7 +29,7 @@ interface IResultadoUnion {
 })
 export class UnirPdf {
   private readonly metadatos = inject(Metadatos);
-  protected readonly demo = inject(CuentaDemoService);
+  protected readonly urlRegistro = SITIO.urlRegistro;
 
   protected readonly maxArchivos = MAX_ARCHIVOS;
   protected readonly archivos = signal<readonly File[]>([]);

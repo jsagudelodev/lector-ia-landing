@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { SIN_CONEXION, descargarArchivo, mensajeDeError, urlHerramienta } from '../../compartido/api-herramientas';
 import { Metadatos } from '../../compartido/metadatos';
-import { MENSAJE_CUENTA_FREE, enlaceWhatsapp } from '../../configuracion/sitio';
+import { SITIO } from '../../configuracion/sitio';
 import { Cierre } from '../../secciones/cierre/cierre';
 
 interface IParte {
@@ -73,7 +73,7 @@ export class RevisarFactura {
   private readonly metadatos = inject(Metadatos);
   private readonly dinero = new Intl.NumberFormat('es-CO', { maximumFractionDigits: 2 });
 
-  protected readonly enlaceCuentaFree = enlaceWhatsapp(MENSAJE_CUENTA_FREE);
+  protected readonly urlRegistro = SITIO.urlRegistro;
   protected readonly archivo = signal<File | null>(null);
   protected readonly arrastrando = signal(false);
   protected readonly revisando = signal(false);

@@ -5,11 +5,11 @@
       <p class="herramienta__etiqueta">Demo interactiva · Plan Free con 20 créditos</p>
       <h1 class="herramienta__titulo">Mira cómo leemos tus <span class="texto-degradado">facturas</span></h1>
       <p class="herramienta__descripcion">
-        Explora ejemplos reales en vivo o pide tu cuenta demo gratuita (20 créditos) para probar con tus propios PDFs o fotos.
+        Explora ejemplos reales en vivo o crea tu cuenta gratis (20 créditos) para probar con tus propios PDFs o fotos.
       </p>
 
       <div style="display: flex; justify-content: center; margin-bottom: 1.5rem">
-        <button type="button" class="boton boton--primario" (click)="demo.abrir()">Pedir cuenta demo</button>
+        <a class="boton boton--primario" [href]="urlRegistro">Crear mi cuenta gratis</a>
       </div>
 
       @if (!resultado()) {
@@ -128,7 +128,7 @@
 
       <div class="acciones">
         <button type="button" class="boton boton--secundario" (click)="otra()">Leer otra factura</button>
-        <a class="boton boton--primario" [href]="enlaceCuenta" target="_blank" rel="noopener">Quiero esto con mis facturas</a>
+        <a class="boton boton--primario" [href]="urlRegistro">Quiero esto con mis facturas</a>
       </div>
 
       <ul class="campos">
@@ -166,7 +166,7 @@
           tu software contable. La primera prueba es gratis.
         </p>
       </div>
-      <a class="boton boton--primario boton--grande" [href]="enlaceCuenta" target="_blank" rel="noopener">Crear mi cuenta gratis</a>
+      <a class="boton boton--primario boton--grande" [href]="urlRegistro">Crear mi cuenta gratis</a>
     </div>
   </section>
 </main>

@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, computed, inject, signal } from '@angular/core';
-import { CuentaDemoService } from '../../compartido/cuenta-demo.service';
 import { Metadatos } from '../../compartido/metadatos';
-import { enlaceWhatsapp } from '../../configuracion/sitio';
+import { SITIO } from '../../configuracion/sitio';
 import { Cierre } from '../../secciones/cierre/cierre';
 
 interface IEvidencia {
@@ -220,10 +219,9 @@ const ESCENAS_REEL: readonly IEscenaReel[] = [
 export class LeeTuFactura {
   private readonly metadatos = inject(Metadatos);
   private readonly destroyRef = inject(DestroyRef);
-  protected readonly demo = inject(CuentaDemoService);
   private readonly dinero = new Intl.NumberFormat('es-CO', { maximumFractionDigits: 2 });
 
-  protected readonly enlaceCuenta = enlaceWhatsapp('Hola, probé la lectura gratis de facturas y quiero crear mi cuenta.');
+  protected readonly urlRegistro = SITIO.urlRegistro;
   protected readonly resultado = signal<IResultado | null>(null);
   protected readonly escenas = ESCENAS_REEL;
   protected readonly escenaActiva = signal(0);

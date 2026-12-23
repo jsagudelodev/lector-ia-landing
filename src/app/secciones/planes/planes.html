@@ -26,13 +26,9 @@
             }
           </ul>
           @if (plan.nombre === 'Free') {
-            <button
-              type="button"
-              class="boton planes__accion boton--secundario"
-              (click)="demo.abrir()"
-            >
+            <a class="boton planes__accion boton--secundario" [href]="urlRegistro">
               {{ plan.accion }}
-            </button>
+            </a>
           } @else {
             <a
               class="boton planes__accion"

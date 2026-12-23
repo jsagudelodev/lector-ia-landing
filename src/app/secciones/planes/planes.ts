@@ -1,12 +1,11 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { CuentaDemoService } from '../../compartido/cuenta-demo.service';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Revelar } from '../../compartido/revelar';
-import { MENSAJE_CUENTA_FREE, enlaceWhatsapp } from '../../configuracion/sitio';
+import { SITIO, enlaceWhatsapp } from '../../configuracion/sitio';
 
 interface IPlan {
   readonly nombre: string;
-  /** Primer mensaje del chat de WhatsApp: así sabemos qué plan quiere quien escribe. */
-  readonly mensaje: string;
+  /** Primer mensaje del chat de WhatsApp: así sabemos qué plan quiere quien escribe. El Free no lo usa: va al registro. */
+  readonly mensaje?: string;
   readonly precio: string;
   /** Lo que va debajo del precio: el equivalente en pesos y el costo de la página de más. */
   readonly nota?: string;
@@ -31,7 +30,7 @@ interface IPlan {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Planes {
-  protected readonly demo = inject(CuentaDemoService);
+  protected readonly urlRegistro = SITIO.urlRegistro;
   protected readonly enlaceVolumen = enlaceWhatsapp('Hola, tengo un volumen alto de documentos y quiero armar un plan a mi medida.');
 
   protected enlaceDe(plan: IPlan): string {
@@ -43,7 +42,6 @@ export class Planes {
   protected readonly planes: readonly IPlan[] = [
     {
       nombre: 'Free',
-      mensaje: MENSAJE_CUENTA_FREE,
       precio: '$0 COP',
       nota: '20 créditos al mes, para siempre',
       descripcion: 'Para pruebas iniciales con documentos no confidenciales, sin fecha de vencimiento.',
@@ -54,7 +52,7 @@ export class Planes {
         'Facturas en XML sin descontar créditos',
         'Uso recomendado solo para pruebas y documentos no confidenciales',
       ],
-      accion: 'Pedir cuenta demo gratis',
+      accion: 'Crear mi cuenta gratis',
       destacado: false,
     },
     {

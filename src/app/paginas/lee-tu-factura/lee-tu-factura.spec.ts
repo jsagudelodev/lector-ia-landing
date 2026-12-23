@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { CuentaDemoService } from '../../compartido/cuenta-demo.service';
+import { SITIO } from '../../configuracion/sitio';
 import { LeeTuFactura } from './lee-tu-factura';
 
 async function crear() {
@@ -9,27 +9,28 @@ async function crear() {
   return {
     fixture,
     pagina: fixture.nativeElement as HTMLElement,
-    demo: TestBed.inject(CuentaDemoService),
   };
 }
 
 describe('LeeTuFactura', () => {
-  it('muestra el reel interactivo y el botón de pedir cuenta demo sin zona de subida', async () => {
+  it('muestra el reel interactivo y el botón de crear cuenta sin zona de subida', async () => {
     const { pagina } = await crear();
 
     expect(pagina.querySelector('h1')?.textContent).toContain('leemos');
     expect(pagina.querySelector('#factura')).toBeNull();
-    expect(pagina.textContent).toContain('Pedir cuenta demo');
+    expect(pagina.textContent).toContain('Crear mi cuenta gratis');
     expect(pagina.textContent).toContain('Factura electrónica');
     expect(pagina.textContent).toContain('Declaración DIAN');
     expect(pagina.textContent).toContain('Extracto bancario');
   });
 
-  it('abre el modal de cuenta demo al pulsar Pedir cuenta demo', async () => {
-    const { pagina, demo } = await crear();
-    const btn = Array.from(pagina.querySelectorAll('button')).find((b) => b.textContent?.includes('Pedir cuenta demo'))!;
-    btn.click();
-    expect(demo.abierto()).toBe(true);
+  it('lleva al registro desde todos los botones de crear cuenta', async () => {
+    const { pagina } = await crear();
+    const enlaces = Array.from(pagina.querySelectorAll('a')).filter((a) => a.textContent?.includes('Crear mi cuenta gratis'));
+    expect(enlaces.length).toBeGreaterThan(0);
+    for (const enlace of enlaces) {
+      expect(enlace.getAttribute('href')).toBe(SITIO.urlRegistro);
+    }
   });
 
   it('permite explorar el resultado completo del ejemplo del reel', async () => {
