@@ -17,7 +17,7 @@ interface IPlan {
 
 /**
  * Planes comerciales alineados con la tabla `plans` del backend (`free`, `starter`, `pro`), en pesos colombianos:
- * `Free` (20 pág./mes, gratis), `Starter` (400 pág./mes, COP 30.000) y `Pro` (2.000 pág./mes, COP 100.000).
+ * `Free` (50 pág./mes, gratis), `Starter` (500 pág./mes, COP 19.900) y `Pro` (3.000 pág./mes, COP 59.900).
  *
  * `lector-ia-backend/backend/tests/test_planes_publicados.py` valida que las cuotas por defecto y el
  * catálogo `DEFAULT_PLANS` coincidan con lo publicado aquí.
@@ -43,10 +43,10 @@ export class Planes {
     {
       nombre: 'Free',
       precio: '$0 COP',
-      nota: '20 créditos al mes, para siempre',
+      nota: '50 créditos al mes, para siempre',
       descripcion: 'Para pruebas iniciales con documentos no confidenciales, sin fecha de vencimiento.',
       incluye: [
-        'Hasta 15 MB y 5 págs por documento · hasta 3 plantillas',
+        'Hasta 15 MB y 20 págs por documento · hasta 3 plantillas',
         'Desde el panel o por API REST (con keys de prueba sandbox)',
         'Plantillas en 1 clic o desde texto',
         'Facturas en XML sin descontar créditos',
@@ -59,10 +59,10 @@ export class Planes {
       nombre: 'Starter',
       mensaje: 'Hola, quiero empezar con el plan Starter de Lector PDF IA.',
       precio: '$19.900 COP / mes',
-      nota: '300 créditos al mes',
+      nota: '500 créditos al mes',
       descripcion: 'Para quien procesa facturas cada semana: lotes, Excel listo para tu ERP y la API.',
       incluye: [
-        'Hasta 15 MB y 25 págs por documento · plantillas ilimitadas',
+        'Hasta 15 MB y 100 págs por documento · plantillas ilimitadas',
         'Carga por lotes (hasta 50 documentos)',
         'Excel consolidado y visor editable',
         'API REST, webhooks con reintentos y keys sandbox',
@@ -75,12 +75,12 @@ export class Planes {
       nombre: 'Pro',
       mensaje: 'Hola, quiero empezar con el plan Pro de Lector PDF IA.',
       precio: '$59.900 COP / mes',
-      nota: '2.000 créditos al mes',
+      nota: '3.000 créditos al mes',
       descripcion: 'Para empresas con mucho volumen, webhooks y entornos de prueba.',
       incluye: [
-        'Hasta 50 MB y 50 págs por documento · plantillas ilimitadas',
+        'Hasta 50 MB y 300 págs por documento · plantillas ilimitadas',
         'Todo lo del plan Starter',
-        'Más de 6 veces los créditos de Starter',
+        '6 veces los créditos de Starter',
         'Mayor concurrencia (60 solicitudes por minuto)',
       ],
       accion: 'Empezar con Pro',
