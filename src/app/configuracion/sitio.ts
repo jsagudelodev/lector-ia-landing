@@ -5,6 +5,9 @@
 export const SITIO = {
   producto: 'Lector PDF IA',
   empresa: 'Ingenio',
+  /** NIT y domicilio del responsable del tratamiento. PENDIENTE: la política de privacidad los muestra solo si se llenan. */
+  nit: '' as string,
+  domicilio: '' as string,
   /**
    * Dirección pública de esta landing, sin barra final. La usan las etiquetas para redes, que exigen
    * URL absolutas. PENDIENTE: el dominio propio; también va en public/robots.txt y public/sitemap.xml.
