@@ -99,7 +99,7 @@ interface IEscenaReel {
   readonly resultado: IResultado;
 }
 
-const ESCENAS_REEL: readonly IEscenaReel[] = [
+export const ESCENAS_REEL: readonly IEscenaReel[] = [
   {
     id: 'factura',
     etiqueta: 'Factura electrónica',
@@ -129,9 +129,13 @@ const ESCENAS_REEL: readonly IEscenaReel[] = [
         iva: 190000,
         total: 1190000,
       },
+      // Las claves de `evidence` son las rutas de `data`: si no coinciden, el dato queda «sin comprobar».
       evidence: {
         numero_factura: { page: 1, text: 'FE-1043', verified: true },
-        'emisor.nit': { page: 1, text: '901.234.567-7', verified: true },
+        emisor: { page: 1, text: 'Soluciones Andinas S.A.S.', verified: true },
+        nit: { page: 1, text: '901.234.567-7', verified: true },
+        subtotal: { page: 1, text: '$ 1.000.000', verified: true },
+        iva: { page: 1, text: '$ 190.000', verified: true },
         total: { page: 1, text: '$ 1.190.000', verified: true },
       },
     },
@@ -166,9 +170,12 @@ const ESCENAS_REEL: readonly IEscenaReel[] = [
         total_liquidado: 21852400,
       },
       evidence: {
-        numero_factura: { page: 1, text: 'DIM-2026-0891', verified: true },
-        'emisor.nit': { page: 1, text: '800.452.110-2', verified: true },
-        total: { page: 3, text: '$ 21.852.400', verified: true },
+        formulario: { page: 1, text: 'DECLARACIÓN DE IMPORTACIÓN 500', verified: true },
+        importador: { page: 1, text: 'Importadora Pacífico S.A.', verified: true },
+        nit: { page: 1, text: '800.452.110-2', verified: true },
+        fob_usd: { page: 1, text: 'USD 18.450,00', verified: true },
+        arancel_iva: { page: 2, text: '$ 21.840.000', verified: true },
+        total_liquidado: { page: 3, text: '$ 21.852.400', verified: true },
       },
     },
   },
@@ -201,9 +208,14 @@ const ESCENAS_REEL: readonly IEscenaReel[] = [
         movimientos: 48,
         nuevo_saldo: 58910500,
       },
+      // Las claves son las rutas de `data` (así las busca `aplanar`). `movimientos` es un conteo que el servicio calcula,
+      // no un texto que aparezca tal cual en el extracto: queda sin comprobar a propósito (5 de 6).
       evidence: {
-        numero_factura: { page: 1, text: 'Cuenta Corriente *4821', verified: true },
-        total: { page: 4, text: '$ 58.910.500', verified: true },
+        entidad: { page: 1, text: 'Banco Comercial', verified: true },
+        cuenta: { page: 1, text: 'Cuenta Corriente *4821', verified: true },
+        periodo: { page: 1, text: '01/11/2026 al 30/11/2026', verified: true },
+        saldo_anterior: { page: 1, text: '$ 42.300.000', verified: true },
+        nuevo_saldo: { page: 4, text: '$ 58.910.500', verified: true },
       },
     },
   },

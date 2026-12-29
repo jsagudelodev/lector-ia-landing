@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { SITIO } from '../../configuracion/sitio';
-import { LeeTuFactura } from './lee-tu-factura';
+import { ESCENAS_REEL, LeeTuFactura } from './lee-tu-factura';
 
 async function crear() {
   await TestBed.configureTestingModule({ imports: [LeeTuFactura] }).compileComponents();
@@ -44,4 +44,28 @@ describe('LeeTuFactura', () => {
     expect(pagina.textContent).toContain('FE-1043');
     expect(pagina.textContent).toContain('Soluciones Andinas S.A.S.');
   });
+});
+
+/** Las rutas de cada dato de `data` (`a`, `a.b`, `a[0].b`): las mismas con que la página busca su evidencia. */
+function rutas(valor: unknown, ruta = ''): string[] {
+  if (valor === null || valor === undefined || valor === '') return [];
+  if (Array.isArray(valor)) return valor.flatMap((v, i) => rutas(v, `${ruta}[${i}]`));
+  if (typeof valor === 'object') {
+    return Object.entries(valor as Record<string, unknown>).flatMap(([k, v]) => rutas(v, ruta ? `${ruta}.${k}` : k));
+  }
+  return [ruta];
+}
+
+describe('ejemplos del reel', () => {
+  for (const escena of ESCENAS_REEL) {
+    it(`${escena.etiqueta}: cada evidencia apunta a un dato que existe (si no, sale «0 de N comprobados»)`, () => {
+      const datos = rutas(escena.resultado.data);
+      const claves = Object.keys(escena.resultado.evidence ?? {});
+
+      expect(claves.length).toBeGreaterThan(0);
+      for (const clave of claves) {
+        expect(datos, `la evidencia «${clave}» no es una ruta de data`).toContain(clave);
+      }
+    });
+  }
 });
