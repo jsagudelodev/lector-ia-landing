@@ -14,7 +14,7 @@ export const SITIO = {
    */
   urlSitio: 'https://lector-api.ingeniolabs.app',
   /** Correo que recibe las solicitudes de prueba. PENDIENTE: el del dominio propio. */
-  correoContacto: 'jsagudelodev@gmail.com',
+  correoContacto: 'soporte@ingeniolabs.app',
   /** WhatsApp de ventas, con indicativo de país y sin signos: es el formato de `wa.me`. */
   whatsapp: '573017657712',
   /** Panel web del cliente. */
