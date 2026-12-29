@@ -20,6 +20,7 @@
             <p class="planes__nota">{{ plan.nota }}</p>
           }
           <p class="planes__descripcion">{{ plan.descripcion }}</p>
+          <p class="planes__lista-titulo">{{ plan.tituloLista }}</p>
           <ul class="planes__incluye">
             @for (item of plan.incluye; track item) {
               <li>{{ item }}</li>
@@ -44,6 +45,22 @@
         </li>
       }
     </ul>
+
+    <div class="planes__comun" appRevelar>
+      <h3 class="planes__comun-titulo">Incluido en todos los planes</h3>
+      <ul class="planes__comun-lista">
+        @for (item of todosIncluyen; track item.titulo) {
+          <li>
+            <strong>{{ item.titulo }}</strong>
+            <span>{{ item.texto }}</span>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <p class="planes__pie" appRevelar>
+      <strong>Pagas por Nequi.</strong> Al pedir tu plan te escribimos con el valor y el número; con el comprobante lo activamos el mismo día. Sin permanencia ni cobros automáticos.
+    </p>
 
     <p class="planes__pie" appRevelar>
       ¿Volúmenes más altos, documentos muy propios o plantillas hechas a tu medida?
