@@ -2,6 +2,7 @@
   "name": "lector-ia-landing",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./dist/lector-ia-landing/browser"
+    "directory": "./dist/lector-ia-landing/browser",
+    "not_found_handling": "404-page"
   }
 }
