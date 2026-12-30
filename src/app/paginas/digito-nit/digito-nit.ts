@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Metadatos } from '../../compartido/metadatos';
 import { MAX_DIGITOS, ResultadoNit, calcular, dvEscrito } from '../../compartido/nit';
+import { SITIO } from '../../configuracion/sitio';
 import { Cierre } from '../../secciones/cierre/cierre';
 
 const MOTIVOS: Record<Exclude<ResultadoNit, { ok: true }>['motivo'], string> = {
@@ -29,6 +30,8 @@ const MOTIVOS: Record<Exclude<ResultadoNit, { ok: true }>['motivo'], string> = {
 })
 export class DigitoNit {
   private readonly metadatos = inject(Metadatos);
+
+  protected readonly urlRegistro = SITIO.urlRegistro;
 
   protected readonly entrada = signal('');
   /** Si lo pegado ya trae el dígito al final, como viene impreso en la factura. */

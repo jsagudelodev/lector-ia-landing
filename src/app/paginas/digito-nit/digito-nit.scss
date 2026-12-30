@@ -168,4 +168,9 @@
     margin: 0;
     color: var(--color-texto-suave);
   }
+
+  &__accion {
+    margin-top: var(--espacio-4) !important;
+    font-weight: 600;
+  }
 }

@@ -122,6 +122,7 @@
           <div>
             <strong>Listo: uniste {{ r.archivos }} PDFs ({{ r.paginas }} {{ r.paginas === 1 ? 'página' : 'páginas' }}).</strong>
             Se descargó <span class="mono">{{ r.nombreArchivo }}</span>.
+            <br />¿Ahora necesitas sus datos en Excel? <a [href]="urlRegistro">Crea tu cuenta gratis</a>.
           </div>
           <button type="button" class="boton boton--secundario" (click)="volverADescargar()">Volver a descargar</button>
         </div>
